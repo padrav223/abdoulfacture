@@ -255,7 +255,15 @@ nav .on{background:#172554;box-shadow:0 5px 12px rgba(23,37,84,.16)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
-</style></head><body><div id="app"></div><div id="ts"></div>
+</style>
+<meta name="theme-color" content="#1b2a49">
+<meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/abdoulfacture.svg">
+<link rel="apple-touch-icon" href="./icons/abdoulfacture.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head><body><div id="app"></div><div id="ts"></div>
 <script>
 const $=s=>document.querySelector(s),LS=(()=>{try{localStorage.setItem('t','1');return localStorage}catch(e){return null}})(),mem={};
 const ld=(k,d)=>{try{const v=LS?LS.getItem(k):mem[k];return v?JSON.parse(v):d}catch(e){return d}};
@@ -384,4 +392,10 @@ if(view){a.innerHTML=docView()+pan();if(!view.draft)qr(view);return}
 const T={gestion:['Portefeuille client',gest],historique:['Historique des ventes',hist],saisie:['Saisie document',saisie],inventaire:['Gestion du stock',inv],profil:['Profil et annuaire',prof]}[tab];
 a.innerHTML=`<header><div class=lg>AF</div><div><b>AbdoulFacture</b><small>${T[0]}</small></div>${bellH()}${tab=='saisie'?'<button class=ic onclick="prev()">Aperçu</button>':''}</header><main>${T[1]()}</main><nav>${[['gestion','Gestion'],['historique','Historique'],['saisie','Saisie'],['inventaire','Inventaire'],['profil','Profil']].map(([k,n])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';R();scrollTo(0,0)">${n}</button>`).join('')}</nav>${pan()}`;initSig()}
 const s0=ld('af_s',null);if(s0&&ld('af_u',{})[s0])login(s0);R();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA : service worker non enregistré', err)));
+}
+</script>
+</body></html>
