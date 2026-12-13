@@ -596,7 +596,25 @@ nav button.on .nav-ico{background:var(--p)!important;color:#fff!important;box-sh
 nav button.on .nav-ico svg{stroke:#fff!important}
 @media(min-width:760px){nav{left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;width:auto!important;max-width:900px!important;flex-direction:row!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:7px 5px!important}nav button{min-height:72px!important}}
 @media(max-width:390px){nav button{font-size:9px!important;letter-spacing:.35px!important}nav button .nav-ico{width:40px!important;height:40px!important}}
-</style>
+
+/* Corrections impression et signature — mobile */
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts .ab2{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:10px 7px;font-size:12px;white-space:nowrap}
+.acts .print{background:#172554;color:#fff;border-color:#172554}
+.sig-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov .card:has(#sc){width:min(100%,390px);padding:18px;max-height:calc(100dvh - 32px);overflow:auto}
+#sc{display:block;width:100%;height:140px;max-height:140px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#fff;touch-action:none}
+.sig-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sig-actions .btn{width:100%;min-width:0;min-height:44px;margin:0;padding:10px 8px;font-size:13px}
+@media(max-width:360px){.acts{gap:6px}.acts .ab2{font-size:11px;padding:9px 4px}.ov .card:has(#sc){padding:14px}}
+@media print{
+  @page{size:auto;margin:10mm}
+  body{background:#fff!important;padding:0!important}
+  .top,.acts,.pg>.dash,nav,header{display:none!important}
+  .pg{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+  .sheet{position:static!important;width:100%!important;margin:0!important;box-shadow:none!important;break-inside:avoid}
+}
+\n</style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -700,10 +718,10 @@ return`<div class="sheet st-${d.st}">${dr?'<div class=wm>NON VALIDE — SPÉCIME
 function qr(d){const el=$('#qr');if(!el)return;if(typeof qrcode=='undefined'){el.textContent='QR indisponible';return}
 const s=['AF',d.num,d.date,d.total+' XOF',D.biz.name||'',U,ck(JSON.stringify(d.lines)+d.total)].join('|'),q=qrcode(0,'M');q.addData(s);q.make();el.innerHTML=q.createSvgTag(3,0)+'<small>AUTHENTIQUE</small>'}
 function docView(){const d=view,dr=d.draft;return`<div class=top><button class=gh style="color:#fff" onclick="view=null;R()">← Fermer</button><span class=sp></span>${bellH()}${dr?'<span style="font-size:12px">🔒 Envoi après validation</span>':''}</div>
-<div class=pg>${dr?'<div class=ban>Aperçu brouillon — document non validé</div>':`<div class=acts><a class="ab2 wa" href="${waUrl(d)}" target=_blank rel=noopener>💬 WhatsApp</a><button class=ab2 onclick="shr()">Partager</button><button class=ab2 onclick="dup()">Dupliquer</button></div>`}${docH(d,dr)}${dr?`<button class="btn ok" onclick="view=null;valid()">Valider : ${d.type.toLowerCase()}</button><button class="btn" style="background:var(--m)" onclick="view=null;R()">Modifier les informations</button>`:'<button class=dash onclick="view=null;tab=\'saisie\';cur=fresh();R()">+ Nouvelle facture / opération</button>'}</div>`}
+<div class=pg>${dr?'<div class=ban>Aperçu brouillon — document non validé</div>':`<div class=acts><button class="ab2 print" onclick="printDoc()">🖨️ Imprimer</button><a class="ab2 wa" href="${waUrl(d)}" target=_blank rel=noopener>💬 WhatsApp</a><button class=ab2 onclick="shr()">Partager</button><button class=ab2 onclick="dup()">Dupliquer</button></div>`}${docH(d,dr)}${dr?`<button class="btn ok" onclick="view=null;valid()">Valider : ${d.type.toLowerCase()}</button><button class="btn" style="background:var(--m)" onclick="view=null;R()">Modifier les informations</button>`:'<button class=dash onclick="view=null;tab=\'saisie\';cur=fresh();R()">+ Nouvelle facture / opération</button>'}</div>`
 const docText=d=>[D.biz.name||'AbdoulFacture',`${d.type} N° ${d.num} du ${d.date}`,`Client : ${d.client||'Client comptant'}`,'',...d.lines.map(l=>`• ${l.q} × ${l.n} — ${fmt(l.q*l.p)} F`),'',`Total : ${fmt(d.total)} F CFA`].join('\n');
 const waUrl=d=>{const g=String(d.tel||'').replace(/\D/g,'').replace(/^0+/,'');return'https://wa.me/'+(g.length==8?'223'+g:g)+'?text='+encodeURIComponent(docText(d))};
-function dup(){cur={type:view.type,client:view.client,tel:view.tel,lines:view.lines.map(l=>({...l}))};view=null;tab='saisie';toast('Document dupliqué en brouillon.');R()}
+function printDoc(){window.print()}\nfunction dup(){cur={type:view.type,client:view.client,tel:view.tel,lines:view.lines.map(l=>({...l}))};view=null;tab='saisie';toast('Document dupliqué en brouillon.');R()}
 async function shr(){const d=view,t=docText(d);try{if(navigator.share)await navigator.share({title:d.num,text:t});else{await navigator.clipboard.writeText(t);toast('Résumé copié.')}}catch(e){toast('Partage annulé ou indisponible ici.')}}
 function hlist(){const f=D.docs.filter(d=>(hf=='Tout'||d.type==hf)&&(!hq||[d.client,d.num,d.tel,d.date].join(' ').toLowerCase().includes(hq.toLowerCase())));
 return f.length?f.map(d=>`<div class=it onclick="view=D.docs.find(x=>x.id==${d.id});R()"><b>${d.num}</b><b>${fmt(d.total)} F</b><span>${esc(d.client||'Client comptant')}</span><span>${d.type} · ${d.date}</span></div>`).join(''):'<div class=emp>Historique vide</div>'}
@@ -741,7 +759,7 @@ ${ca?'<div class=row style="margin-top:8px"><input id=cn placeholder="Nom"><inpu
 function pan(){if(!panel)return'';let h='';
 if(panel=='nt')h=`<b>Notifications</b>${D.nt.length?D.nt.map(n=>`<div class=it style="margin-top:8px"><b>${esc(n.m)}</b><span>${n.d}</span></div>`).join(''):'<div class=emp>Aucune notification</div>'}<button class=btn onclick="panel=null;R()">Fermer</button>`;
 if(panel=='key')h=`<b>Votre clé de récupération</b><p>Notez-la : elle permet de retrouver votre compte si vous oubliez le mot de passe. Elle ne sera plus affichée.</p><div class=it style="font:700 22px monospace;text-align:center">${rk}</div><button class=btn onclick="panel=null;rk='';R()">J’ai noté ma clé</button>`;
-if(panel=='sig')h=`<b>Ma signature</b><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class=row><button class=btn onclick="sig(1)">Effacer</button><button class="btn ok" onclick="sig()">Enregistrer</button></div><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
+if(panel=='sig')h=`<div class="sig-head"><b>Ma signature</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
 if(panel=='exp')h=`<b>Exporter mes données</b><p><small>Copiez ce contenu pour le conserver.</small></p><textarea id=ex readonly>${esc(JSON.stringify(D,null,1).replace(/data:image[^"]+/g,'[image]'))}</textarea><button class=btn onclick="try{$('#ex').select();navigator.clipboard.writeText($('#ex').value);toast('Copié.')}catch(e){toast('Sélectionnez puis copiez le texte.')}">Copier</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Fermer</button>`;
 if(panel=='pw')h=`<b>Modifier le mot de passe</b><label>Nouveau mot de passe</label><input id=np type=password><button class=btn onclick="chpw()">Enregistrer</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
 return`<div class=ov><div class=card>${h}</div></div>`}
