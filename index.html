@@ -255,6 +255,25 @@ nav .on{background:#172554;box-shadow:0 5px 12px rgba(23,37,84,.16)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Accueil et authentification AbdoulFacture — palette existante conservée */
+.auth-shell{max-width:520px;min-height:100svh;gap:0;padding:clamp(22px,5vh,52px) 18px;justify-content:center}
+.auth-brand{text-align:center;padding:22px 12px 28px;color:var(--t)}
+.auth-mark{width:76px;height:76px;margin:0 auto 15px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#e2b75f,#bd8125);color:#172554;font-size:42px;font-weight:900;box-shadow:0 10px 25px rgba(23,37,84,.15)}
+.auth-wordmark{font-size:clamp(27px,7vw,34px);font-weight:850;letter-spacing:-.055em}
+.auth-tagline{margin-top:5px;color:var(--m);font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.auth-panel{padding:clamp(22px,6vw,32px)!important;border-radius:22px!important}
+.auth-panel h2{text-align:center;margin:0 0 7px;font-size:23px;letter-spacing:-.035em}
+.auth-intro{text-align:center;color:var(--m);font-size:13px;margin:0 0 24px}
+.auth-input-row{align-items:stretch;margin-top:6px}
+.auth-input-row select{flex:0 0 38%;min-width:0}
+.auth-input-row input{min-width:0;flex:1;font-size:17px;font-weight:650;letter-spacing:.04em}
+.auth-submit{margin-top:22px;min-height:56px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;letter-spacing:.045em}
+.auth-submit span{font-size:23px;line-height:1}
+.auth-switch{text-align:center;margin:20px 0 0;font-size:13px;color:var(--m)}
+.auth-switch a{font-weight:800;color:var(--a);margin:0}
+.auth-footnote{text-align:center;color:var(--m);font-size:10px;line-height:1.5;margin:20px 0 0}
+@media(max-width:380px){.auth-input-row select{flex-basis:36%;padding:10px 7px}.auth-input-row input{font-size:15px}}
 </style>
 <meta name="theme-color" content="#1b2a49">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
@@ -286,20 +305,41 @@ const m=n/1e6|0,r=n%1e6,s=w(m)+(m>1?' millions':' million');return r?s+' '+w(r,f
 const words=n=>(w(Math.round(n))+' franc'+(n>1?'s':'')+' CFA').toUpperCase();
 function note(m){D.nt.unshift({m,d:new Date().toLocaleString('fr-FR')});D.nt=D.nt.slice(0,30)}
 function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{}}}
-async function go(){const v=i=>($('#'+i)||{}).value||'',dg=v('ph').replace(/\D/g,'').replace(/^0+/,''),ph=v('ic').match(/\+\d+/)[0]+dg,pw=v('pw'),us=ld('af_u',{}),e=m=>$('#er').textContent=m;
-if(dg.length<6)return e('Numéro invalide.');if(pw.length<6)return e('Mot de passe : 6 caractères minimum.');
-if(am=='up'){if(pw!=v('pw2'))return e('Les mots de passe ne correspondent pas.');if(us[ph])return e('Ce numéro a déjà un compte.');
-rk=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('').replace(/(.{4})/,'$1-');
-us[ph]={h:await hs(pw),r:await hs(rk)};sv('af_u',us);login(ph);panel='key';return R()}
-if(!us[ph])return e('Compte introuvable.');
-if(am=='rec'){if(await hs(v('rk').toUpperCase().trim())!=us[ph].r)return e('Clé de récupération incorrecte.');us[ph].h=await hs(pw);sv('af_u',us);am='in';R();return toast('Mot de passe modifié. Connectez-vous.')}
-if(await hs(pw)!=us[ph].h)return e('Mot de passe incorrect.');login(ph);R()}
-function auth(){const o=['+223 Mali','+221 Sénégal','+225 Côte d’Ivoire','+226 Burkina Faso','+224 Guinée','+227 Niger','+228 Togo'].map(x=>`<option>${x}</option>`).join('');
-return`<div class=au><div class=ab><div class=lg>AF</div><h1>AbdoulFacture</h1><small>Gérez tout. Simplement.</small></div><div class=card><div class=seg><button class="${am=='in'?'on':''}" onclick="am='in';R()">Connexion</button><button class="${am=='up'?'on':''}" onclick="am='up';R()">Inscription</button></div>
-<label>Pays et numéro de téléphone</label><div class=row><select id=ic>${o}</select><input id=ph type=tel placeholder="70 00 00 00"></div>
-${am=='rec'?'<label>Clé de récupération</label><input id=rk placeholder="XXXX-XXXX">':''}<label>${am=='rec'?'Nouveau mot de passe':'Mot de passe'}</label><input id=pw type=password>
-${am=='up'?'<label>Confirmer le mot de passe</label><input id=pw2 type=password>':''}<button class=btn onclick="go()">${am=='in'?'Se connecter':am=='up'?'Créer mon compte':'Réinitialiser le mot de passe'}</button>
-${am=='in'?'<a onclick="am=\'rec\';R()">Mot de passe oublié ?</a>':''}<p id=er class=er></p></div></div>`}
+async function go(){
+const v=i=>(($('#'+i)||{}).value||'').trim();
+const dg=v('ph').replace(/\\D/g,'').replace(/^0+/,'');
+const cc=(v('ic').match(/\\+\\d+/)||[])[0]||'+223';
+const ph=cc+dg,us=ld('af_u',{});
+const e=m=>{const el=$('#er');if(el)el.textContent=m};
+if(dg.length<6)return e('Veuillez saisir un numéro de téléphone valide.');
+if(am=='up'){
+ if(us[ph])return e('Ce numéro possède déjà un compte. Connectez-vous.');
+ us[ph]={phone:ph,createdAt:new Date().toISOString()};
+ sv('af_u',us);login(ph);panel=null;return R();
+}
+if(!us[ph])return e('Aucun compte associé à ce numéro. Choisissez « Créer un compte ».');
+login(ph);panel=null;return R();
+}
+function auth(){
+const o=['+223 Mali','+221 Sénégal','+225 Côte d’Ivoire','+226 Burkina Faso','+224 Guinée','+227 Niger','+228 Togo'].map(x=>`<option>${x}</option>`).join('');
+return `<div class="au auth-shell">
+<div class="auth-brand">
+ <div class="auth-mark">♢</div>
+ <div class="auth-wordmark">AbdoulFacture</div>
+ <div class="auth-tagline">Gérez tout. Simplement.</div>
+</div>
+<div class="card auth-panel">
+ <h2>${am=='up'?'Créer mon compte':'Connexion sécurisée'}</h2>
+ <p class="auth-intro">${am=='up'?'Commencez avec votre numéro de téléphone.':'Retrouvez votre espace avec votre numéro de téléphone.'}</p>
+ <label for="ic">Pays</label>
+ <div class="row auth-input-row"><select id="ic" aria-label="Pays">${o}</select><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="70 00 00 00" aria-label="Numéro de téléphone"></div>
+ <button class="btn auth-submit" onclick="go()">${am=='in'?'Se connecter':'Créer mon compte'} <span aria-hidden="true">→</span></button>
+ <p class="auth-switch">${am=='in'?'Vous n’avez pas encore de compte ?':'Vous avez déjà un compte ?'} <a onclick="am='${am=='in'?'up':'in'}';R()">${am=='in'?'Créer un compte':'Se connecter'}</a></p>
+ <p id="er" class="er" role="alert"></p>
+ <p class="auth-footnote">Connexion par numéro uniquement. La vérification réelle du numéro sera activée avec le service d’authentification.</p>
+</div>
+</div>`;
+}
 const bn=()=>D.nt.filter(n=>!n.r).length,bell=()=>{panel='nt';D.nt.forEach(n=>n.r=1);save();R()},bellH=()=>`<button class=bell onclick="bell()">🔔${bn()?`<i>${bn()}</i>`:''}</button>`;
 const L=(i,k,v)=>{cur.lines[i][k]=v;$('#tt').textContent=fmt(tot(cur.lines))+' F CFA';document.querySelectorAll('.ln b').forEach((b,j)=>b.textContent=fmt(cur.lines[j].q*cur.lines[j].p))};
 const lines=()=>cur.lines.map((l,i)=>`<div class=ln><input type=number min=0 value="${l.q}" oninput="L(${i},'q',this.value)"><input placeholder="Article…" value="${esc(l.n)}" oninput="L(${i},'n',this.value)"><input type=number min=0 placeholder="0" value="${l.p}" oninput="L(${i},'p',this.value)"><small>Sous-total <b>${fmt(l.q*l.p)}</b> F</small>${cur.lines.length>1?`<a onclick="cur.lines.splice(${i},1);R()">Retirer</a>`:''}</div>`).join('');
