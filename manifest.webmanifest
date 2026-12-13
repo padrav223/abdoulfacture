@@ -1,0 +1,21 @@
+{
+  "id": "./AbdoulFacture-UX-UI.html",
+  "name": "AbdoulFacture",
+  "short_name": "AbdoulFacture",
+  "description": "Facturation et gestion commerciale pour les entreprises au Mali.",
+  "lang": "fr",
+  "start_url": "./AbdoulFacture-UX-UI.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f8",
+  "theme_color": "#1b2a49",
+  "icons": [
+    {
+      "src": "./icons/abdoulfacture.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
