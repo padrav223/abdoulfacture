@@ -909,6 +909,96 @@ main .doc-type-card .doc-type-select{
  .sheet.se .ef{margin-top:18px!important;padding-top:12px!important}
 }
 
+
+/* Documents professionnels : règles communes Classique, Moderne et Élégant */
+.sheet{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.42!important;
+}
+.sheet *{box-sizing:border-box}
+.sheet p,.sheet span,.sheet b,.sheet i,.sheet small,.sheet td,.sheet th{
+  min-width:0;overflow-wrap:anywhere;word-break:normal;
+}
+.sheet table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+.sheet th,.sheet td{padding:7px 6px!important;vertical-align:top!important;line-height:1.35!important}
+.sheet .fill{display:none!important}
+.sheet .dh,.sheet .wd,.sheet .mb,.sheet .eb{max-width:100%;overflow-wrap:anywhere}
+.sheet img{max-width:100%!important;height:auto;object-fit:contain}
+.sheet .qr{flex:0 0 78px!important;width:78px!important;max-width:78px!important}
+.sheet .qr svg{width:68px!important;height:68px!important;max-width:100%}
+.sheet .sg,.sheet .msg,.sheet .es{min-width:0;gap:12px!important;align-items:flex-end}
+.sheet .sg>div,.sheet .msg>div,.sheet .es>div{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.sheet .msg img,.sheet .es img,.sheet .sg img{display:block;max-width:100%!important;height:auto!important;max-height:52px;object-fit:contain}
+.sheet .wm{max-width:100%;pointer-events:none}
+.sheet.st-c table th:nth-child(1),.sheet.st-c table td:nth-child(1){width:12%}
+.sheet.st-c table th:nth-child(2),.sheet.st-c table td:nth-child(2){width:44%}
+.sheet.st-c table th:nth-child(3),.sheet.st-c table td:nth-child(3){width:22%}
+.sheet.st-c table th:nth-child(4),.sheet.st-c table td:nth-child(4){width:22%}
+.sheet.sm .mh{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(105px,auto)!important;gap:12px!important;align-items:center!important;padding:20px 18px!important}
+.sheet.sm .mn{max-width:none!important;min-width:0!important;font-size:clamp(18px,4vw,25px)!important;overflow-wrap:anywhere!important}
+.sheet.sm .mp{min-width:0!important;max-width:100%!important;text-align:right!important;overflow-wrap:anywhere!important;padding:9px 12px!important}
+.sheet.sm .mh>small{grid-column:1/-1!important;text-align:right!important;white-space:normal!important}
+.sheet.sm .mb{margin:18px 14px 8px!important;padding:13px 14px!important}
+.sheet.sm .mr{display:grid!important;grid-template-columns:minmax(30px,.55fr) minmax(0,2.1fr) minmax(62px,1fr) minmax(66px,1fr)!important;gap:6px!important;padding:9px 12px!important;min-width:0!important}
+.sheet.sm .mr span{min-width:0!important;overflow-wrap:anywhere!important}
+.sheet.sm .mt{font-size:10px!important;letter-spacing:0!important}
+.sheet.sm .ms{gap:12px!important;padding:10px 14px!important}
+.sheet.sm .mtot{gap:12px!important;margin:8px 14px!important;padding:12px 14px!important}
+.sheet.sm .mtot b{font-size:clamp(18px,4vw,23px)!important;text-align:right!important}
+.sheet.sm .mw{margin:8px 14px!important;line-height:1.5!important}
+.sheet.sm .msg{margin:22px 14px 0!important;gap:10px!important;font-size:11px!important}
+.sheet.se{padding:24px 16px!important}
+.sheet.se .en{font-size:clamp(18px,4.5vw,27px)!important;letter-spacing:.12em!important;margin:0 4px!important;padding-bottom:14px!important}
+.sheet.se .ec{margin:20px 0 0!important;padding:0 8px!important}
+.sheet.se .ec b{font-size:clamp(17px,4vw,24px)!important;line-height:1.25!important}
+.sheet.se .ed{margin:18px 8px 0!important}
+.sheet.se .em{margin:18px 8px 0!important;align-items:center!important;flex-wrap:wrap!important}
+.sheet.se .et{font-size:clamp(14px,3.5vw,19px)!important;letter-spacing:.06em!important}
+.sheet.se .eh,.sheet.se .er{grid-template-columns:minmax(30px,.55fr) minmax(0,2fr) minmax(58px,.9fr) minmax(68px,1fr)!important;gap:5px!important}
+.sheet.se .eh{margin-top:20px!important;font-size:11px!important;letter-spacing:0!important}
+.sheet.se .er{font-size:13px!important;line-height:1.4!important;padding:9px 6px!important}
+.sheet.se .eb{width:min(100% - 16px,360px)!important;margin:16px 8px 0 auto!important;padding:12px 14px!important}
+.sheet.se .eb>div{gap:12px!important}
+.sheet.se .eb>div span:last-child{white-space:nowrap!important;text-align:right!important}
+.sheet.se .ew{line-height:1.5!important;overflow-wrap:anywhere!important}
+.sheet.se .es{margin:22px 8px 0!important;font-size:13px!important}
+.sheet.se .es>div{min-height:58px!important}
+.sheet.se .ef{display:none!important}
+@media(max-width:520px){
+ .sheet.sm .mr{grid-template-columns:30px minmax(0,1.8fr) minmax(54px,.9fr) minmax(60px,1fr)!important;gap:4px!important;padding-left:8px!important;padding-right:8px!important;font-size:11px!important}
+ .sheet.se .eh,.sheet.se .er{grid-template-columns:28px minmax(0,1.7fr) minmax(48px,.85fr) minmax(58px,1fr)!important;gap:3px!important;font-size:11px!important}
+ .sheet.se .eh{font-size:10px!important}
+ .sheet.st-c th,.sheet.st-c td{padding:5px 3px!important;font-size:11px!important}
+ .sheet .qr{flex-basis:64px!important;width:64px!important;max-width:64px!important}
+ .sheet .qr svg{width:58px!important;height:58px!important}
+}
+@media print{
+ @page{size:A4 portrait;margin:8mm}
+ html,body{width:194mm!important;min-width:194mm!important;margin:0!important;padding:0!important;background:#fff!important}
+ #app,.pg{width:194mm!important;max-width:194mm!important;margin:0!important;padding:0!important}
+ .sheet,.sheet.af-pdf-export{
+  display:block!important;position:relative!important;left:auto!important;top:auto!important;
+  width:194mm!important;max-width:194mm!important;min-width:194mm!important;
+  min-height:281mm!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:8mm!important;border:0!important;box-shadow:none!important;
+  overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important;
+ }
+ .sheet tr,.sheet .mr,.sheet .er,.sheet .sg,.sheet .msg,.sheet .es,.sheet .eb,.sheet .mtot{
+  break-inside:avoid!important;page-break-inside:avoid!important;
+ }
+ .sheet .erows{min-height:0!important}
+ .sheet .fill{display:none!important}
+}
+.sheet.af-pdf-export{
+ width:194mm!important;max-width:194mm!important;min-width:194mm!important;
+ min-height:281mm!important;height:auto!important;margin:0!important;padding:8mm!important;
+ overflow:visible!important;box-shadow:none!important;
+}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
