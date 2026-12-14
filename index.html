@@ -742,6 +742,73 @@ header .app-mark svg{display:block!important;width:27px!important;height:27px!im
  .sheet table,.sheet tr,.msg,.sg,.es,.mh,.mb,.mtot,.eb{break-inside:avoid!important;page-break-inside:avoid!important}
  .top,.acts,.doc-sign-tools,.pg>.dash,nav,header{display:none!important}
 }
+
+/* Finition générale responsive — AbdoulFacture */
+button,input,select,textarea{max-width:100%;min-width:0}
+header{gap:8px;min-width:0}
+header>div:not(.app-mark){min-width:0;overflow:hidden}
+header>div:not(.app-mark) b,header>div:not(.app-mark) small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .bell{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;font-size:17px!important;flex:0 0 38px!important;border-radius:11px!important}
+header .bell i{top:-3px;right:-4px}
+header .ic{width:auto!important;min-width:0!important;min-height:36px!important;height:36px!important;padding:7px 10px!important;font-size:12px!important;line-height:1!important;white-space:nowrap}
+main{min-width:0;overflow-x:hidden}
+main .card{min-width:0;overflow:hidden}
+main .row{min-width:0;flex-wrap:wrap}
+main .row>*{min-width:0}
+main .row>div{flex:1 1 140px}
+main .card label{min-width:0}
+main .card input,main .card select{min-width:0;max-width:100%}
+.lh{display:none!important}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) 38px;gap:7px;align-items:end;padding:10px;border:1px solid var(--b);border-radius:13px;background:var(--bg);margin:0 0 9px}
+.ln-field{display:block;min-width:0;margin:0!important;color:var(--m)!important;font-size:11px!important;font-weight:750!important}
+.ln-field span{display:block;margin:0 0 5px}
+.ln-field input{width:100%;height:43px;min-height:43px!important;padding:8px 7px!important;font-size:14px!important}
+.line-delete{width:38px;height:43px;min-width:38px;display:grid;place-items:center;border:1px solid #fecaca;border-radius:10px;background:#fff1f2;color:#b91c1c;padding:0}
+.line-delete svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line-delete:disabled{opacity:.35}
+.line-subtotal{grid-column:1/-1!important;text-align:right;font-size:12px!important;color:var(--m)!important;margin:0!important}
+.history-item{display:block!important;padding:0!important;overflow:hidden;border:1px solid var(--b);border-radius:14px;background:var(--c);margin:0 0 10px}
+.history-open{display:block;width:100%;min-width:0;text-align:left;border:0;background:transparent;color:var(--t);padding:13px}
+.history-item-top,.history-item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.history-item-top>b,.history-client{min-width:0;overflow-wrap:anywhere}
+.history-item-bottom{margin-top:8px}
+.history-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px;border-top:1px solid var(--b);background:var(--bg)}
+.history-actions button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border:1px solid var(--b);border-radius:10px;background:var(--c);color:var(--p);font-size:10px;font-weight:750;line-height:1.1;white-space:normal}
+.history-actions button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.history-actions button.danger{color:#b91c1c;border-color:#fecaca}
+.history-actions button:active,.line-delete:active{transform:scale(.97)}
+.history-heading,.history-results-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.history-heading h2{margin:0 0 4px}
+.history-heading p{margin:0;line-height:1.4}
+.history-search{display:flex;align-items:center;gap:8px;min-width:0}
+.history-search input{min-width:0}
+.btn,.dash,.ab2,.gh{overflow-wrap:anywhere}
+.acts .ab2{white-space:normal!important;line-height:1.25}
+.pg,.sheet,.card,.it{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){
+ body{font-size:14px}
+ main{padding:9px}
+ header{padding:10px}
+ header b{font-size:15px}
+ header small{font-size:10px}
+ .ln{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.9fr) 34px;gap:5px;padding:8px}
+ .ln-field input{font-size:13px!important;padding:7px 5px!important}
+ .line-delete{width:34px;min-width:34px}
+ .history-actions{gap:4px;padding:6px}
+ .history-actions button{font-size:9px;min-height:46px}
+ .history-actions button svg{width:18px;height:18px}
+ .tt b{font-size:27px!important}
+}
+@media(max-width:350px){
+ .ln{grid-template-columns:1fr 1fr 34px}
+ .ln-field:nth-child(2){grid-column:1/3;grid-row:2}
+ .ln-field:nth-child(3){grid-column:1/2;grid-row:1}
+ .ln-field:nth-child(1){grid-column:2/3;grid-row:1}
+ .line-delete{grid-column:3;grid-row:1}
+ .line-subtotal{grid-column:1/-1!important}
+ .history-actions button span{font-size:8px}
+}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
@@ -759,7 +826,7 @@ const TY={'Facture':'FA','Devis':'DE','Bon de livraison':'BL','Reçu de versemen
 const fmt=n=>Math.round(n||0).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '),tot=l=>l.reduce((s,x)=>s+(+x.q||0)*(+x.p||0),0);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fresh=()=>({type:'Facture proforma',client:'',tel:'',lines:[{q:1,n:'',p:''}]});
-let U=null,D=null,tab='saisie',cur=fresh(),view=null,panel=null,sigTarget='merchantSig',am='in',rk='',gt='in',hq='',hf='Tout',iq='',ia=false,cq='';
+let U=null,D=null,tab='saisie',cur=fresh(),view=null,panel=null,sigTarget='merchantSig',am='in',rk='',gt='in',hq='',hf='Tout',iq='',ia=false,cq='',editDocId=null;
 const save=()=>sv('af_d_'+U,D),R=()=>render();
 function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
 async function hs(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('af:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
@@ -810,13 +877,15 @@ return `<div class="au auth-shell">
 }
 const bn=()=>D.nt.filter(n=>!n.r).length,bell=()=>{panel='nt';D.nt.forEach(n=>n.r=1);save();R()},bellH=()=>`<button class=bell onclick="bell()">🔔${bn()?`<i>${bn()}</i>`:''}</button>`;
 const L=(i,k,v)=>{cur.lines[i][k]=v;$('#tt').textContent=fmt(tot(cur.lines))+' F CFA';document.querySelectorAll('.ln b').forEach((b,j)=>b.textContent=fmt(cur.lines[j].q*cur.lines[j].p))};
-const lines=()=>cur.lines.map((l,i)=>`<div class=ln><input type=number min=0 value="${l.q}" oninput="L(${i},'q',this.value)"><input placeholder="Article…" value="${esc(l.n)}" oninput="L(${i},'n',this.value)"><input type=number min=0 placeholder="0" value="${l.p}" oninput="L(${i},'p',this.value)"><small>Sous-total <b>${fmt(l.q*l.p)}</b> F</small>${cur.lines.length>1?`<a onclick="cur.lines.splice(${i},1);R()">Retirer</a>`:''}</div>`).join('');
+const lines=()=>cur.lines.map((l,i)=>`<div class="ln"><label class="ln-field"><span>Qté</span><input type=number min=1 value="${l.q}" oninput="L(${i},'q',this.value)"></label><label class="ln-field"><span>Article</span><input placeholder="Désignation…" value="${esc(l.n)}" oninput="L(${i},'n',this.value)"></label><label class="ln-field"><span>Prix unitaire</span><input type=number min=0 placeholder="0" value="${l.p}" oninput="L(${i},'p',this.value)"></label><button type="button" class="line-delete" aria-label="Supprimer cette ligne" title="Supprimer la ligne" onclick="removeLine(${i})" ${cur.lines.length===1?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button><small class="line-subtotal">Sous-total <b>${fmt(l.q*l.p)}</b> F CFA</small></div>`).join('');
+function removeLine(i){if(cur.lines.length<=1)return toast('Conservez au moins une ligne.');cur.lines.splice(i,1);R()}
 function saisie(){return`<div class="card doc-type-card"><div class="doc-type-picker"><div class="doc-type-control"><span class="doc-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><select class="doc-type-select" aria-label="Type de document" onchange="cur.type=this.value;R()">${Object.keys(TY).map(k=>`<option ${k==cur.type?'selected':''}>${k}</option>`).join('')}</select><span class="doc-type-chevron" aria-hidden="true">⌄</span></div><button type="button" class="doc-reset" onclick="cur=fresh();R()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><span>Réinit.</span></button></div></div>
 <div class=card><div class=row><div><label>Client</label><input placeholder="Nom…" value="${esc(cur.client)}" oninput="cur.client=this.value"></div><div><label>Tél / WhatsApp</label><input type=tel placeholder="70…" value="${esc(cur.tel)}" oninput="cur.tel=this.value"></div></div></div>
 <div class=card><div class=lh><span>Qté</span><span>Désignation / article</span><span>Prix unit.</span></div>${lines()}<button class=dash onclick="cur.lines.push({q:1,n:'',p:''});R()">+ Ligne</button></div>
 <div class=tt><small>Total à payer</small><b id=tt>${fmt(tot(cur.lines))} F CFA</b><button class="btn ok" onclick="valid()">Valider : ${cur.type.toLowerCase()}</button></div>`}
 function prev(){view={draft:1,type:cur.type,client:cur.client,tel:cur.tel,lines:cur.lines.map(l=>({q:+l.q||0,n:l.n,p:+l.p||0})),total:tot(cur.lines),st:D.biz.style};R()}
 function valid(){const ls=cur.lines.filter(l=>l.n.trim()&&+l.p>0&&+l.q>0);if(!ls.length)return toast('Ajoutez au moins un article avec quantité et prix.');
+if(editDocId){const i=D.docs.findIndex(x=>x.id==editDocId);if(i<0){editDocId=null;return toast('Document introuvable.');}const old=D.docs[i],updated={...old,type:cur.type,client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p}))};updated.total=tot(updated.lines);D.docs[i]=updated;editDocId=null;note('Document '+updated.num+' modifié');save();cur=fresh();view=updated;toast('Modifications enregistrées.');R();return}
 const p=TY[cur.type],n=new Date(),ds=String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0'),q=(D.seq[p+ds]||0)+1;D.seq[p+ds]=q;
 const d={id:Date.now(),type:cur.type,num:p+'-'+ds+String(q).padStart(3,'0'),date:n.toLocaleDateString('fr-FR'),client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p})),st:D.biz.style,merchantSig:D.biz.sig||'',clientSig:''};
 d.total=tot(d.lines);D.docs.unshift(d);d.payments=[];
@@ -864,8 +933,12 @@ function savePdf(blob,d){const u=URL.createObjectURL(blob),a=document.createElem
 async function sharePdf(){const d=view;if(!d||d.draft)return;try{toast('Préparation du PDF…');const blob=await makePdf(),file=new File([blob],pdfName(d),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:d.num,text:'Document '+d.num})}else{savePdf(blob,d);toast('PDF téléchargé. Joignez-le dans WhatsApp.')}}catch(e){if(e&&e.name==='AbortError')return;console.error(e);toast(e.message||'Impossible de créer le PDF.')}}
 function dup(){cur={type:view.type,client:view.client,tel:view.tel,lines:view.lines.map(l=>({...l}))};view=null;tab='saisie';toast('Document dupliqué en brouillon.');R()}
 async function shr(){const d=view,t=docText(d);try{if(navigator.share)await navigator.share({title:d.num,text:t});else{await navigator.clipboard.writeText(t);toast('Résumé copié.')}}catch(e){toast('Partage annulé ou indisponible ici.')}}
+function openHistoryDoc(id){view=D.docs.find(x=>x.id==id)||null;if(view)R();}
+function editHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return toast('Document introuvable.');editDocId=d.id;cur={type:d.type,client:d.client||'',tel:d.tel||'',lines:(d.lines||[]).map(l=>({q:+l.q||1,n:l.n||'',p:+l.p||0}))};view=null;panel=null;tab='saisie';R();scrollTo(0,0);}
+function deleteHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return;if(!confirm('Supprimer définitivement le document '+(d.num||'')+' ? Cette action est irréversible.'))return;D.docs=D.docs.filter(x=>x.id!=id);save();if(view&&view.id==id)view=null;toast('Document supprimé.');R();}
+async function shareHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return toast('Document introuvable.');view=d;R();await sharePdf();}
 function hlist(){const f=D.docs.filter(d=>{const s=[d.client,d.num,d.tel,d.date].join(' ').toLowerCase();return (hf=='Tout'||d.type==hf)&&(!hq||s.includes(hq.toLowerCase()))});
-return f.length?f.map(d=>`<button type=button class=history-item onclick="view=D.docs.find(x=>x.id==${d.id});R()"><span class=history-item-top><b>${esc(d.num||'Document')}</b><span class=history-type>${esc(d.type||'Document')}</span></span><span class=history-item-bottom><span class=history-client>${esc(d.client||'Client comptant')}<small>${esc(d.date||'')}</small></span><span class=history-total>${fmt(d.total)} <small>FCFA</small><i aria-hidden=true>›</i></span></span></button>`).join(''):'<div class=history-empty><b>Aucun document trouvé</b><span>Modifiez votre recherche ou choisissez un autre filtre.</span></div>'}
+return f.length?f.map(d=>`<article class="history-item"><button type="button" class="history-open" onclick="openHistoryDoc(${d.id})"><span class=history-item-top><b>${esc(d.num||'Document')}</b><span class=history-type>${esc(d.type||'Document')}</span></span><span class=history-item-bottom><span class=history-client>${esc(d.client||'Client comptant')}<small>${esc(d.date||'')}</small></span><span class=history-total>${fmt(d.total)} <small>FCFA</small></span></span></button><div class="history-actions"><button type="button" aria-label="Voir la facture" title="Voir" onclick="openHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Voir</span></button><button type="button" aria-label="Modifier la facture" title="Modifier" onclick="editHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg><span>Modifier</span></button><button type="button" aria-label="Partager la facture en PDF" title="WhatsApp / PDF" onclick="shareHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9 8.5c.4 2 2.1 3.7 4.5 4.5l1.2-1.1 2 1c-.2 1.4-1.1 2-2.3 2-3.5-.3-6.4-3.2-6.7-6.7 0-1.2.6-2.1 2-2.3l1 2L9 8.5Z"/></svg><span>WhatsApp</span></button><button type="button" class="danger" aria-label="Supprimer la facture" title="Supprimer" onclick="deleteHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg><span>Supprimer</span></button></div></article>`).join(''):'<div class=history-empty><b>Aucun document trouvé</b><span>Modifiez votre recherche ou choisissez un autre filtre.</span></div>'}
 const hist=()=>`<section class=history-page><div class=history-heading><div><h2>Historique</h2><p>Retrouvez et consultez vos documents.</p></div><span class=history-count>${D.docs.length} document(s)</span></div><div class=history-tools><label class=history-search><span aria-hidden=true>⌕</span><input placeholder="Rechercher un client, numéro, téléphone…" value="${esc(hq)}" oninput="hq=this.value;$('#hl').innerHTML=hlist()"></label><div class=history-filter-label>Filtrer par type</div><div class=history-filters>${['Tout',...Object.keys(TY)].map(k=>`<button type=button class="${k==hf?'on':''}" onclick="hf='${k}';R()">${k=='Tout'?'Tous':k}</button>`).join('')}</div></div><div class=history-results><div class=history-results-title><b>Documents</b><small>${D.docs.length} au total</small></div><div id=hl>${hlist()}</div></div></section>`;
 function addOp(){const l=$('#ol').value.trim(),m=+$('#om').value;if(!l||!(m>0))return toast('Libellé et montant requis.');D.ops.unshift({id:Date.now(),k:gt,l,m,d:new Date().toLocaleDateString('fr-FR')});save();R()}
 function gest(){const s=k=>D.ops.filter(o=>o.k==k).reduce((a,o)=>a+o.m,0),N={in:'Entrées',out:'Sorties',debt:'Dettes',adv:'Avances'},l=D.ops.filter(o=>o.k==gt);
