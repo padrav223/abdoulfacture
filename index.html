@@ -670,6 +670,8 @@ nav button.on .nav-ico{
  nav button .nav-label{font-size:9px!important}
 }
 
+
+.hdr-crop-canvas{display:block;width:100%;max-height:58vh;object-fit:contain;background:#101827;border-radius:12px;touch-action:none;border:1px solid var(--b)}
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
@@ -808,7 +810,58 @@ return`<div class=card><div class=row><b style="flex:1">Inventaire et prix</b><b
 ${ia?`<label>Nom du produit *</label><input id=pn placeholder="Ex : Ciment CPJ 45"><div class=row><div><label>Prix de vente (F) *</label><input id=pp type=number min=0 placeholder="Obligatoire"></div><div><label>Prix d’achat (F)</label><input id=pa type=number min=0 placeholder="Optionnel"></div></div><div class=row><div><label>Catégorie</label><input id=pc value="Général"></div><div><label>Stock initial</label><input id=ps type=number min=0 placeholder="0"></div></div><button class=btn onclick="addP()">Ajouter au catalogue</button>`:''}
 <input style="margin-top:10px" placeholder="Rechercher un produit…" value="${esc(iq)}" oninput="iq=this.value;$('#pl').innerHTML=plist()"></div><div id=pl>${plist()}</div>`}
 function plist(){const f=D.prods.filter(x=>!iq||(x.n+x.c).toLowerCase().includes(iq.toLowerCase()));return f.length?f.map(x=>`<div class=it><b>${esc(x.n)}</b><b>${fmt(x.p)} F</b><span>${esc(x.c)} · achat ${x.a?fmt(x.a)+' F':'—'} · stock ${x.s}</span><a style="margin:0;text-align:right" onclick="D.prods=D.prods.filter(y=>y.id!=${x.id});save();R()">Supprimer</a></div>`).join(''):'<div class=emp>Aucun produit trouvé</div>'}
-function hdrImg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,900/m.width);c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);D.biz.hdr=c.toDataURL('image/jpeg',.7);save();R()};m.src=r.result};r.readAsDataURL(f)}
+let hdrCropImage=null,hdrCropRect=null,hdrCropDrag=null;
+function hdrImg(i){
+ const f=i.files&&i.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){toast('Choisissez une image.');return}
+ const r=new FileReader();
+ r.onload=()=>{const m=new Image();m.onload=()=>{
+  hdrCropImage=m;
+  const w=Math.min(1000,m.naturalWidth),h=Math.min(1200,m.naturalHeight*w/m.naturalWidth);
+  const s=Math.min(w/m.naturalWidth,h/m.naturalHeight);
+  hdrCropImage._w=Math.round(m.naturalWidth*s);hdrCropImage._h=Math.round(m.naturalHeight*s);
+  hdrCropRect={x:hdrCropImage._w*.06,y:hdrCropImage._h*.05,w:hdrCropImage._w*.88,h:Math.max(40,hdrCropImage._h*.24)};
+  panel='cropHdr';R();
+ };m.onerror=()=>toast('Impossible de lire cette image.');m.src=r.result};
+ r.readAsDataURL(f);i.value='';
+}
+function drawHdrCrop(){
+ const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;
+ c.width=hdrCropImage._w;c.height=hdrCropImage._h;
+ const x=c.getContext('2d'),r=hdrCropRect;
+ x.clearRect(0,0,c.width,c.height);x.drawImage(hdrCropImage,0,0,c.width,c.height);
+ x.fillStyle='rgba(8,15,30,.55)';x.fillRect(0,0,c.width,c.height);
+ x.clearRect(r.x,r.y,r.w,r.h);x.drawImage(hdrCropImage,r.x,r.y,r.w,r.h,r.x,r.y,r.w,r.h);
+ x.save();x.strokeStyle='#fff';x.lineWidth=Math.max(2,c.width/400);x.setLineDash([10,7]);x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
+ const z=Math.max(14,c.width/35);x.fillStyle='#fff';x.fillRect(r.x+r.w-z,r.y+r.h-z,z,z);
+ x.restore();
+}
+function initHdrCrop(){
+ const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;drawHdrCrop();
+ const pos=e=>{const b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*c.width/b.width,y:(e.clientY-b.top)*c.height/b.height}};
+ c.onpointerdown=e=>{const p=pos(e),r=hdrCropRect,z=Math.max(24,c.width/28);
+  const corner=p.x>=r.x+r.w-z&&p.y>=r.y+r.h-z;
+  const inside=p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;
+  hdrCropDrag={mode:corner?'resize':inside?'move':'new',x:p.x,y:p.y,rect:{...r}};
+  c.setPointerCapture(e.pointerId);
+  if(hdrCropDrag.mode==='new')hdrCropRect={x:p.x,y:p.y,w:1,h:1};
+ };
+ c.onpointermove=e=>{if(!hdrCropDrag)return;const p=pos(e),d=hdrCropDrag,r=hdrCropRect;
+  if(d.mode==='move'){r.x=Math.max(0,Math.min(c.width-r.w,d.rect.x+p.x-d.x));r.y=Math.max(0,Math.min(c.height-r.h,d.rect.y+p.y-d.y))}
+  else if(d.mode==='resize'){r.w=Math.max(40,Math.min(c.width-r.x,d.rect.w+p.x-d.x));r.h=Math.max(30,Math.min(c.height-r.y,d.rect.h+p.y-d.y))}
+  else{r.x=Math.max(0,Math.min(d.x,p.x));r.y=Math.max(0,Math.min(d.y,p.y));r.w=Math.max(1,Math.min(c.width,r.x+Math.abs(p.x-d.x))-r.x);r.h=Math.max(1,Math.min(c.height,r.y+Math.abs(p.y-d.y))-r.y)}
+  drawHdrCrop();
+ };
+ const stop=()=>{hdrCropDrag=null};c.onpointerup=stop;c.onpointercancel=stop;
+}
+function saveHdrCrop(){
+ if(!hdrCropImage||!hdrCropRect)return toast('Sélectionnez la zone à conserver.');
+ const r=hdrCropRect;if(r.w<30||r.h<20)return toast('Zone trop petite.');
+ const out=document.createElement('canvas'),scale=Math.min(1,1400/r.w);
+ out.width=Math.round(r.w*scale);out.height=Math.round(r.h*scale);
+ out.getContext('2d').drawImage(hdrCropImage,r.x*(hdrCropImage.naturalWidth/hdrCropImage._w),r.y*(hdrCropImage.naturalHeight/hdrCropImage._h),r.w*(hdrCropImage.naturalWidth/hdrCropImage._w),r.h*(hdrCropImage.naturalHeight/hdrCropImage._h),0,0,out.width,out.height);
+ D.biz.hdr=out.toDataURL('image/jpeg',.88);save();hdrCropImage=null;hdrCropRect=null;panel=null;R();toast('En-tête recadré et enregistré.');
+}
 function addC(){const n=$('#cn').value.trim(),t=$('#ct').value.trim();if(!n)return toast('Nom du client requis.');D.cli.unshift({id:Date.now(),n,t});ca=false;save();R()}
 async function imp(){try{const c=await navigator.contacts.select(['name','tel'],{multiple:true});c.forEach(x=>D.cli.push({id:Date.now()+Math.random(),n:(x.name||[''])[0]||'Sans nom',t:(x.tel||[''])[0]||''}));save();R()}catch(e){toast('Import des contacts indisponible sur cet appareil.')}}
 async function chpw(){const v=$('#np').value;if(v.length<6)return toast('6 caractères minimum.');const us=ld('af_u',{});us[U].h=await hs(v);sv('af_u',us);panel=null;R();toast('Mot de passe modifié.')}
@@ -831,6 +884,7 @@ if(panel=='key')h=`<b>Votre clé de récupération</b><p>Notez-la : elle permet 
 if(panel=='sig'||panel=='sigDoc')h=`<div class="sig-head"><b>${panel=='sigDoc'?(sigTarget=='clientSig'?'Signature du client':'Signature du commerçant'):'Ma signature'}</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
 if(panel=='exp')h=`<b>Exporter mes données</b><p><small>Copiez ce contenu pour le conserver.</small></p><textarea id=ex readonly>${esc(JSON.stringify(D,null,1).replace(/data:image[^"]+/g,'[image]'))}</textarea><button class=btn onclick="try{$('#ex').select();navigator.clipboard.writeText($('#ex').value);toast('Copié.')}catch(e){toast('Sélectionnez puis copiez le texte.')}">Copier</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Fermer</button>`;
 if(panel=='pw')h=`<b>Modifier le mot de passe</b><label>Nouveau mot de passe</label><input id=np type=password><button class=btn onclick="chpw()">Enregistrer</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
+if(panel=='cropHdr')h=`<b>Recadrer l’en-tête</b><p><small>Déplacez la zone avec le doigt. Faites glisser le petit carré en bas à droite pour la redimensionner. Touchez ailleurs pour tracer une nouvelle zone.</small></p><canvas id=hdrCropCanvas class=hdr-crop-canvas></canvas><div class=row style="margin-top:12px"><button class=gh style="color:var(--t)" onclick="hdrCropImage=null;hdrCropRect=null;panel=null;R()">Annuler</button><button class=btn onclick="saveHdrCrop()">Valider le recadrage</button></div>`;
 return`<div class=ov><div class=card>${h}</div></div>`}
 function sig(clear){const c=$('#sc'),x=c.getContext('2d');if(clear)return x.clearRect(0,0,c.width,c.height);const data=c.toDataURL('image/png');if(panel=='sigDoc'){view[sigTarget]=data;save();panel=null;R();toast('Signature enregistrée sur le document.');return}D.biz.sig=data;save();panel=null;R()}
 function initSig(){const c=$('#sc');if(!c)return;const x=c.getContext('2d'),p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let d=0;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#14213d';
