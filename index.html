@@ -620,7 +620,57 @@ nav button.on .nav-ico svg{stroke:#fff!important}
   .pg{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
   .sheet{position:static!important;width:100%!important;margin:0!important;box-shadow:none!important;break-inside:avoid}
 }
-\n</style>
+\n
+/* ABDOULFACTURE — lisibilité renforcée et icônes agrandies */
+:root{
+ --af-muted-strong:#526b5b;
+ --af-icon-muted:#647d6c;
+ --af-icon-active:#087443;
+}
+body{color:#142c20!important}
+label,.card small,.it span,.history-heading p,.history-count,
+.history-results-title small,.history-client small,.history-total small,
+.history-filter-label,.auth-intro,.auth-footnote{
+ color:var(--af-muted-strong)!important;
+}
+input::placeholder,textarea::placeholder{color:#788b7e!important;opacity:1}
+nav button{color:#647d6c!important}
+nav button .nav-ico{
+ width:46px!important;height:46px!important;border-radius:15px!important;
+ color:var(--af-icon-muted)!important;
+}
+nav button .nav-ico svg{
+ width:29px!important;height:29px!important;stroke-width:2.05!important;
+}
+nav button .nav-label{font-size:10px!important;font-weight:800!important}
+nav button.on .nav-ico{
+ background:var(--af-icon-active)!important;color:#fff!important;
+ box-shadow:0 6px 15px rgba(8,116,67,.24)!important;
+}
+.ib{
+ width:46px!important;height:46px!important;flex:0 0 46px!important;
+ font-size:23px!important;border-radius:15px!important;
+}
+.ic,.bell{
+ min-width:44px;min-height:44px;display:inline-grid;place-items:center;
+ font-size:21px!important;
+}
+.gh{min-height:42px}
+.btn,.act,.dash{font-size:14px}
+.chips button,.history-filters button{font-size:12px!important;font-weight:750!important}
+.history-heading h2{font-size:22px!important}
+.history-item{padding:14px!important}
+.history-item-top>b{font-size:14px!important}
+.history-client{font-size:13px!important}
+.history-total{font-size:15px!important}
+.tile{font-size:13px!important}
+@media(max-width:390px){
+ nav button .nav-ico{width:43px!important;height:43px!important}
+ nav button .nav-ico svg{width:27px!important;height:27px!important}
+ nav button .nav-label{font-size:9px!important}
+}
+
+</style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
 <link rel="manifest" href="./manifest.webmanifest">
