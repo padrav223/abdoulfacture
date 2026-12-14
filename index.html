@@ -870,7 +870,22 @@ main .doc-type-card .doc-type-select{
  .sm .mp{min-width:100px!important;padding:9px 10px!important;font-size:12px!important}
 }
 
-.line-items{padding:0;margin:0 0 12px;min-width:0}\n</style>
+.line-items{padding:0;margin:0 0 12px;min-width:0}\n
+/* Saisie mobile : la corbeille reste sur la première ligne des champs */
+@media(max-width:520px){
+ main .line-items .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr) minmax(0,.9fr) 30px!important;gap:5px!important}
+ main .line-items .ln>.ln-field{grid-row:1!important}
+ main .line-items .ln>.line-delete{grid-column:4!important;grid-row:1!important;align-self:start!important;margin:0!important}
+ main .line-items .ln>.line-subtotal{grid-column:1/-1!important;grid-row:2!important}
+}
+@media(max-width:420px){
+ main .line-items .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,.85fr) 28px!important;gap:4px!important}
+}
+@media(max-width:350px){
+ main .line-items .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr) minmax(0,.8fr) 26px!important;gap:3px!important}
+}
+
+</style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
 <link rel="manifest" href="./manifest.webmanifest">
