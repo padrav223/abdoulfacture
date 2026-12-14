@@ -1,4 +1,4 @@
-const CACHE_NAME = "abdoulfacture-pwa-v24";
+const CACHE_NAME = "abdoulfacture-pwa-v25";
 const APP_SHELL = [
   "./",
   "./index.html",
