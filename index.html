@@ -2,6 +2,7 @@
 <meta name="claude:search" content="Application de facturation en français pour commerçants, en FCFA : saisie de factures, devis, reçus et bons, aperçu brouillon, validation avec QR code, historique, caisse, inventaire et profil d’entreprise. Démo locale sur l’appareil, proche d’un outil de facturation mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 :root{--p:#1b2a49;--a:#c8811a;--bg:#f2f4f8;--c:#fff;--t:#14213d;--m:#64708a;--b:#dde3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -606,11 +607,12 @@ nav button.on .nav-ico svg{stroke:#fff!important}
 #sc{display:block;width:100%;height:140px;max-height:140px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#fff;touch-action:none}
 .sig-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sig-actions .btn{width:100%;min-width:0;min-height:44px;margin:0;padding:10px 8px;font-size:13px}
+.doc-sign-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.doc-sign-tools .ab2{min-height:42px;padding:10px 6px;border:1px solid var(--b);border-radius:11px;background:var(--c);color:var(--t);font-size:12px;font-weight:700}.doc-sign-tools .signed{border-color:#15803d;color:#15803d}.doc-signatures{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:11px;font-weight:700}.doc-signatures>div{flex:1;min-width:0}.doc-signatures img{display:block;max-width:100%;height:48px;object-fit:contain;object-position:left center;margin:5px 0}.doc-signatures .sig-empty{display:block;margin-top:24px;color:#94a3b8;font-weight:400;font-style:italic}
 @media(max-width:360px){.acts{gap:6px}.acts .ab2{font-size:11px;padding:9px 4px}.ov .card:has(#sc){padding:14px}}
 @media print{
   @page{size:auto;margin:10mm}
   body{background:#fff!important;padding:0!important}
-  .top,.acts,.pg>.dash,nav,header{display:none!important}
+  .top,.acts,.doc-sign-tools,.pg>.dash,nav,header{display:none!important}
   .pg{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
   .sheet{position:static!important;width:100%!important;margin:0!important;box-shadow:none!important;break-inside:avoid}
 }
@@ -631,7 +633,7 @@ const TY={'Facture':'FA','Devis':'DE','Bon de livraison':'BL','Reçu de versemen
 const fmt=n=>Math.round(n||0).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '),tot=l=>l.reduce((s,x)=>s+(+x.q||0)*(+x.p||0),0);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fresh=()=>({type:'Facture proforma',client:'',tel:'',lines:[{q:1,n:'',p:''}]});
-let U=null,D=null,tab='saisie',cur=fresh(),view=null,panel=null,am='in',rk='',gt='in',hq='',hf='Tout',iq='',ia=false,cq='';
+let U=null,D=null,tab='saisie',cur=fresh(),view=null,panel=null,sigTarget='merchantSig',am='in',rk='',gt='in',hq='',hf='Tout',iq='',ia=false,cq='';
 const save=()=>sv('af_d_'+U,D),R=()=>render();
 function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
 async function hs(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('af:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
@@ -690,7 +692,7 @@ function saisie(){return`<div class=card><div class=row><select onchange="cur.ty
 function prev(){view={draft:1,type:cur.type,client:cur.client,tel:cur.tel,lines:cur.lines.map(l=>({q:+l.q||0,n:l.n,p:+l.p||0})),total:tot(cur.lines),st:D.biz.style};R()}
 function valid(){const ls=cur.lines.filter(l=>l.n.trim()&&+l.p>0&&+l.q>0);if(!ls.length)return toast('Ajoutez au moins un article avec quantité et prix.');
 const p=TY[cur.type],n=new Date(),ds=String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0'),q=(D.seq[p+ds]||0)+1;D.seq[p+ds]=q;
-const d={id:Date.now(),type:cur.type,num:p+'-'+ds+String(q).padStart(3,'0'),date:n.toLocaleDateString('fr-FR'),client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p})),st:D.biz.style};
+const d={id:Date.now(),type:cur.type,num:p+'-'+ds+String(q).padStart(3,'0'),date:n.toLocaleDateString('fr-FR'),client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p})),st:D.biz.style,merchantSig:D.biz.sig||'',clientSig:''};
 d.total=tot(d.lines);D.docs.unshift(d);if(p=='FA'||p=='RV')D.ops.unshift({id:d.id,k:'in',l:cur.type+' '+d.num,m:d.total,d:d.date});
 note(d.type+' '+d.num+' validé');save();cur=fresh();view=d;R()}
 function docM(d,dr){const b=D.biz,rows=d.lines.filter(l=>l.n||l.p).map(l=>`<div class=mr><span>${l.q}</span><span>${esc(l.n)}</span><span>${fmt(l.p)}</span><span>${fmt(l.q*l.p)}</span></div>`).join('')||'<div class=mr><span>1</span><span></span><span>0</span><span>0</span></div>';
@@ -717,17 +719,23 @@ return`<div class="sheet st-${d.st}">${dr?'<div class=wm>NON VALIDE — SPÉCIME
 <footer>Document créé avec AbdoulFacture<span>Page 1 / 1</span></footer></div>`}
 function qr(d){const el=$('#qr');if(!el)return;if(typeof qrcode=='undefined'){el.textContent='QR indisponible';return}
 const s=['AF',d.num,d.date,d.total+' XOF',D.biz.name||'',U,ck(JSON.stringify(d.lines)+d.total)].join('|'),q=qrcode(0,'M');q.addData(s);q.make();el.innerHTML=q.createSvgTag(3,0)+'<small>AUTHENTIQUE</small>'}
+function renderDocSheet(d,dr){let h=docH(d,dr);if(!dr){const i=h.lastIndexOf('</div>');if(i>=0)h=h.slice(0,i)+'<div class=doc-signatures><div>SIGNATURE DU COMMERÇANT'+((d.merchantSig||D.biz.sig)?'<img src="'+(d.merchantSig||D.biz.sig)+'">':'<span class=sig-empty>À signer dans l’application</span>')+'</div><div>SIGNATURE DU CLIENT'+(d.clientSig?'<img src="'+d.clientSig+'">':'<span class=sig-empty>À signer dans l’application</span>')+'</div></div>'+h.slice(i)}return h}
 function docView(){
  const d=view,dr=d.draft;
  const top=`<div class=top><button class=gh style="color:#fff" onclick="view=null;R()">← Fermer</button><span class=sp></span>${bellH()}${dr?'<span style="font-size:12px">🔒 Envoi après validation</span>':''}</div>`;
- const actions=dr?'':`<div class=acts><button class="ab2 print" onclick="printDoc()">🖨️ Imprimer</button><a class="ab2 wa" href="${waUrl(d)}" target=_blank rel=noopener>💬 WhatsApp</a><button class=ab2 onclick="shr()">Partager</button><button class=ab2 onclick="dup()">Dupliquer</button></div>`;
+ const actions=dr?'':`<div class=acts><button class="ab2 print" onclick="printDoc()">🖨️ Imprimer</button><button class="ab2 wa" onclick="sharePdf()">💬 WhatsApp PDF</button><button class=ab2 onclick="sharePdf()">↗️ Partager PDF</button><button class=ab2 onclick="dup()">Dupliquer</button></div><div class=doc-sign-tools><button class="ab2 ${d.merchantSig?'signed':''}" onclick="openSign('merchantSig')">${d.merchantSig?'✓ Commerçant signé':'✍️ Signature commerçant'}</button><button class="ab2 ${d.clientSig?'signed':''}" onclick="openSign('clientSig')">${d.clientSig?'✓ Client signé':'✍️ Signature client'}</button></div>`;
  const notice=dr?'<div class=ban>Aperçu brouillon — document non validé</div>':'';
  const next=dr?`<button class="btn ok" onclick="view=null;valid()">Valider : ${d.type.toLowerCase()}</button><button class="btn" style="background:var(--m)" onclick="view=null;R()">Modifier les informations</button>`:`<button class=dash onclick="view=null;tab='saisie';cur=fresh();R()">+ Nouvelle facture / opération</button>`;
- return `${top}<div class=pg>${notice}${actions}${docH(d,dr)}${next}</div>`;
+ return `${top}<div class=pg>${notice}${actions}${renderDocSheet(d,dr)}${next}</div>`;
 }
 const docText=d=>[D.biz.name||'AbdoulFacture',`${d.type} N° ${d.num} du ${d.date}`,`Client : ${d.client||'Client comptant'}`,'',...d.lines.map(l=>`• ${l.q} × ${l.n} — ${fmt(l.q*l.p)} F`),'',`Total : ${fmt(d.total)} F CFA`].join('\n');
 const waUrl=d=>{const g=String(d.tel||'').replace(/\D/g,'').replace(/^0+/,'');return'https://wa.me/'+(g.length==8?'223'+g:g)+'?text='+encodeURIComponent(docText(d))};
 function printDoc(){window.print()}
+function openSign(target){if(!view||view.draft)return;sigTarget=target;panel='sigDoc';R()}
+function pdfName(d){return ('AbdoulFacture-'+(d.num||'document')).replace(/[^a-z0-9-]/gi,'-')+'.pdf'}
+async function makePdf(){const el=document.querySelector('.sheet');if(!el)throw new Error('Document introuvable');if(typeof html2pdf==='undefined')throw new Error('Le module PDF est indisponible. Vérifiez la connexion internet puis réessayez.');return await html2pdf().set({margin:8,filename:pdfName(view),image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).outputPdf('blob')}
+function savePdf(blob,d){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=pdfName(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+async function sharePdf(){const d=view;if(!d||d.draft)return;try{toast('Préparation du PDF…');const blob=await makePdf(),file=new File([blob],pdfName(d),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:d.num,text:'Document '+d.num})}else{savePdf(blob,d);toast('PDF téléchargé. Joignez-le dans WhatsApp.')}}catch(e){if(e&&e.name==='AbortError')return;console.error(e);toast(e.message||'Impossible de créer le PDF.')}}
 function dup(){cur={type:view.type,client:view.client,tel:view.tel,lines:view.lines.map(l=>({...l}))};view=null;tab='saisie';toast('Document dupliqué en brouillon.');R()}
 async function shr(){const d=view,t=docText(d);try{if(navigator.share)await navigator.share({title:d.num,text:t});else{await navigator.clipboard.writeText(t);toast('Résumé copié.')}}catch(e){toast('Partage annulé ou indisponible ici.')}}
 function hlist(){const f=D.docs.filter(d=>{const s=[d.client,d.num,d.tel,d.date].join(' ').toLowerCase();return (hf=='Tout'||d.type==hf)&&(!hq||s.includes(hq.toLowerCase()))});
@@ -766,15 +774,15 @@ ${ca?'<div class=row style="margin-top:8px"><input id=cn placeholder="Nom"><inpu
 function pan(){if(!panel)return'';let h='';
 if(panel=='nt')h=`<b>Notifications</b>${D.nt.length?D.nt.map(n=>`<div class=it style="margin-top:8px"><b>${esc(n.m)}</b><span>${n.d}</span></div>`).join(''):'<div class=emp>Aucune notification</div>'}<button class=btn onclick="panel=null;R()">Fermer</button>`;
 if(panel=='key')h=`<b>Votre clé de récupération</b><p>Notez-la : elle permet de retrouver votre compte si vous oubliez le mot de passe. Elle ne sera plus affichée.</p><div class=it style="font:700 22px monospace;text-align:center">${rk}</div><button class=btn onclick="panel=null;rk='';R()">J’ai noté ma clé</button>`;
-if(panel=='sig')h=`<div class="sig-head"><b>Ma signature</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
+if(panel=='sig'||panel=='sigDoc')h=`<div class="sig-head"><b>${panel=='sigDoc'?(sigTarget=='clientSig'?'Signature du client':'Signature du commerçant'):'Ma signature'}</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
 if(panel=='exp')h=`<b>Exporter mes données</b><p><small>Copiez ce contenu pour le conserver.</small></p><textarea id=ex readonly>${esc(JSON.stringify(D,null,1).replace(/data:image[^"]+/g,'[image]'))}</textarea><button class=btn onclick="try{$('#ex').select();navigator.clipboard.writeText($('#ex').value);toast('Copié.')}catch(e){toast('Sélectionnez puis copiez le texte.')}">Copier</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Fermer</button>`;
 if(panel=='pw')h=`<b>Modifier le mot de passe</b><label>Nouveau mot de passe</label><input id=np type=password><button class=btn onclick="chpw()">Enregistrer</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
 return`<div class=ov><div class=card>${h}</div></div>`}
-function sig(clear){const c=$('#sc'),x=c.getContext('2d');if(clear)return x.clearRect(0,0,c.width,c.height);D.biz.sig=c.toDataURL('image/png');save();panel=null;R()}
+function sig(clear){const c=$('#sc'),x=c.getContext('2d');if(clear)return x.clearRect(0,0,c.width,c.height);const data=c.toDataURL('image/png');if(panel=='sigDoc'){view[sigTarget]=data;save();panel=null;R();toast('Signature enregistrée sur le document.');return}D.biz.sig=data;save();panel=null;R()}
 function initSig(){const c=$('#sc');if(!c)return;const x=c.getContext('2d'),p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let d=0;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#14213d';
 c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke()}};c.onpointerup=()=>d=0}
 function render(){const a=$('#app');if(!U){a.innerHTML=auth();return}
-if(view){a.innerHTML=docView()+pan();if(!view.draft)qr(view);return}
+if(view){a.innerHTML=docView()+pan();if(!view.draft)qr(view);initSig();return}
 const T={gestion:['Portefeuille client',gest],historique:['Historique des ventes',hist],saisie:['Saisie document',saisie],inventaire:['Gestion du stock',inv],profil:['Profil et annuaire',prof]}[tab];
 a.innerHTML=`<header><div class=lg>AF</div><div><b>AbdoulFacture</b><small>${T[0]}</small></div>${bellH()}${tab=='saisie'?'<button class=ic onclick="prev()">Aperçu</button>':''}</header><main>${T[1]()}</main><nav>${[['gestion','Gestion','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/><path d="M16 6V4h3v2"/>'],['historique','Historique','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['saisie','Saisie','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>'],['inventaire','Inventaire','<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"/>'],['profil','Profil','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><circle cx="12" cy="12" r="10"/>']].map(([k,n,p])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';R();scrollTo(0,0)"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span><span class="nav-label">${n}</span></button>`).join('')}</nav>${pan()}`;initSig()}
 const s0=ld('af_s',null);if(s0&&ld('af_u',{})[s0])login(s0);R();
