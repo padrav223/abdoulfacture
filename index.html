@@ -697,6 +697,31 @@ nav button.on .nav-ico{background:#e8f5ec!important;color:#16834a!important;box-
 nav button.on .nav-ico svg{stroke:#16834a!important}
 @media(max-width:390px){.doc-type-picker{grid-template-columns:minmax(0,1fr) 62px;gap:7px}.doc-type-select{font-size:13px!important;padding-left:47px!important}.doc-type-icon{left:12px}}
 
+
+/* Ajustements ciblés : lisibilité de la saisie et aperçu moins imposant */
+@media screen{
+ main .card label{font-size:14px!important;font-weight:750!important;margin:10px 0 5px!important;color:#435b4c!important}
+ main .card input,main .card select{font-size:16px!important;min-height:48px!important;padding:12px 13px!important}
+ main .lh{font-size:13px!important;font-weight:800!important;letter-spacing:.25px}
+ main .ln input{font-size:16px!important;min-height:48px!important}
+ main .ln small{font-size:12px!important}
+ main .tt small{font-size:14px!important;letter-spacing:.5px}
+ main .tt b{font-size:32px!important}
+ .pg{padding:10px!important}
+ .pg .sheet{width:92%!important;max-width:600px!important;margin:0 auto 14px!important;padding:13px!important;font-size:13px!important}
+ .pg .sheet .fill td{height:54px!important}
+ .pg .sheet .sg>div,.pg .sheet .es>div{min-height:68px!important}
+ .pg .sheet .es{margin-top:28px!important}
+ .pg .sheet .msg{margin-top:24px!important}
+ .pg .sheet .dh{padding:8px!important}
+ .pg .sheet .en{font-size:25px!important;padding-bottom:15px!important}
+}
+@media screen and (max-width:390px){
+ .pg .sheet{width:94%!important;padding:11px!important;font-size:12px!important}
+ .pg .sheet td,.pg .sheet th{padding:4px!important;font-size:11px!important}
+ main .card input,main .card select{font-size:16px!important}
+}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
