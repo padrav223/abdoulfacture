@@ -671,7 +671,16 @@ nav button.on .nav-ico{
 }
 
 
-.hdr-crop-canvas{display:block;width:100%;max-height:58vh;object-fit:contain;background:#101827;border-radius:12px;touch-action:none;border:1px solid var(--b)}
+.ov:has(#hdrCropCanvas){padding:0!important;overflow-y:auto!important;align-items:center!important;background:rgba(0,0,0,.78)!important}
+.ov .card:has(#hdrCropCanvas){width:min(100%,680px)!important;max-width:680px!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;padding:22px 18px!important;border-radius:28px!important;background:#fff!important;color:#172554!important}
+.hdr-crop-title{font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.04em;color:#172554;margin:0 0 18px;text-transform:uppercase}
+.hdr-crop-stage{width:100%;height:min(57dvh,650px);min-height:300px;display:flex;align-items:center;justify-content:center;background:#111827;border-radius:20px;overflow:hidden;border:1px solid #d7dce5}
+.hdr-crop-canvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:none}
+.hdr-crop-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.hdr-crop-actions .btn,.hdr-crop-actions .gh{width:auto;min-width:132px;margin:0;padding:13px 20px;border-radius:14px;font-weight:800}
+.hdr-crop-actions .btn{background:#087443!important}
+.hdr-crop-actions .gh{background:#f1f3f6!important;color:#596579!important;opacity:1}
+@media(max-width:420px){.ov .card:has(#hdrCropCanvas){padding:20px 14px!important;max-height:calc(100dvh - 18px)!important}.hdr-crop-stage{height:54dvh;min-height:270px}.hdr-crop-actions{gap:8px}.hdr-crop-actions .btn,.hdr-crop-actions .gh{min-width:0;flex:1;padding:12px 8px;font-size:13px}}
 
 /* Sélecteur de document inspiré d'une barre de choix premium, palette AbdoulFacture */
 .doc-type-card{padding:12px!important}
@@ -836,39 +845,49 @@ function hdrImg(i){
   const w=Math.min(1000,m.naturalWidth),h=Math.min(1200,m.naturalHeight*w/m.naturalWidth);
   const s=Math.min(w/m.naturalWidth,h/m.naturalHeight);
   hdrCropImage._w=Math.round(m.naturalWidth*s);hdrCropImage._h=Math.round(m.naturalHeight*s);
-  hdrCropRect={x:hdrCropImage._w*.06,y:hdrCropImage._h*.05,w:hdrCropImage._w*.88,h:Math.max(40,hdrCropImage._h*.24)};
+  const ratio=3.15;let cw=Math.min(hdrCropImage._w*.76,hdrCropImage._h*.76*ratio);let ch=cw/ratio;if(ch>hdrCropImage._h*.76){ch=hdrCropImage._h*.76;cw=ch*ratio}hdrCropRect={x:(hdrCropImage._w-cw)/2,y:(hdrCropImage._h-ch)/2,w:cw,h:ch};
   panel='cropHdr';R();
  };m.onerror=()=>toast('Impossible de lire cette image.');m.src=r.result};
  r.readAsDataURL(f);i.value='';
 }
 function drawHdrCrop(){
- const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;
- c.width=hdrCropImage._w;c.height=hdrCropImage._h;
- const x=c.getContext('2d'),r=hdrCropRect;
- x.clearRect(0,0,c.width,c.height);x.drawImage(hdrCropImage,0,0,c.width,c.height);
- x.fillStyle='rgba(8,15,30,.55)';x.fillRect(0,0,c.width,c.height);
- x.clearRect(r.x,r.y,r.w,r.h);x.drawImage(hdrCropImage,r.x,r.y,r.w,r.h,r.x,r.y,r.w,r.h);
- x.save();x.strokeStyle='#fff';x.lineWidth=Math.max(2,c.width/400);x.setLineDash([10,7]);x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
- const z=Math.max(14,c.width/35);x.fillStyle='#fff';x.fillRect(r.x+r.w-z,r.y+r.h-z,z,z);
- x.restore();
+  const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;
+  c.width=hdrCropImage._w;c.height=hdrCropImage._h;
+  const x=c.getContext('2d'),r=hdrCropRect,z=Math.max(18,c.width/42);
+  x.clearRect(0,0,c.width,c.height);x.drawImage(hdrCropImage,0,0,c.width,c.height);
+  x.fillStyle='rgba(7,14,29,.62)';x.fillRect(0,0,c.width,c.height);
+  x.clearRect(r.x,r.y,r.w,r.h);x.drawImage(hdrCropImage,r.x,r.y,r.w,r.h,r.x,r.y,r.w,r.h);
+  x.save();x.strokeStyle='#fff';x.lineWidth=Math.max(2,c.width/500);x.setLineDash([Math.max(8,c.width/90),Math.max(5,c.width/150)]);x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
+  [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([px,py])=>{x.fillStyle='rgba(255,255,255,.18)';x.fillRect(px-z,py-z,z*2,z*2);x.strokeStyle='#fff';x.lineWidth=Math.max(2,c.width/500);x.strokeRect(px-z,py-z,z*2,z*2)});
+  x.restore();
 }
 function initHdrCrop(){
- const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;drawHdrCrop();
- const pos=e=>{const b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*c.width/b.width,y:(e.clientY-b.top)*c.height/b.height}};
- c.onpointerdown=e=>{const p=pos(e),r=hdrCropRect,z=Math.max(24,c.width/28);
-  const corner=p.x>=r.x+r.w-z&&p.y>=r.y+r.h-z;
-  const inside=p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;
-  hdrCropDrag={mode:corner?'resize':inside?'move':'new',x:p.x,y:p.y,rect:{...r}};
-  c.setPointerCapture(e.pointerId);
-  if(hdrCropDrag.mode==='new')hdrCropRect={x:p.x,y:p.y,w:1,h:1};
- };
- c.onpointermove=e=>{if(!hdrCropDrag)return;const p=pos(e),d=hdrCropDrag,r=hdrCropRect;
-  if(d.mode==='move'){r.x=Math.max(0,Math.min(c.width-r.w,d.rect.x+p.x-d.x));r.y=Math.max(0,Math.min(c.height-r.h,d.rect.y+p.y-d.y))}
-  else if(d.mode==='resize'){r.w=Math.max(40,Math.min(c.width-r.x,d.rect.w+p.x-d.x));r.h=Math.max(30,Math.min(c.height-r.y,d.rect.h+p.y-d.y))}
-  else{r.x=Math.max(0,Math.min(d.x,p.x));r.y=Math.max(0,Math.min(d.y,p.y));r.w=Math.max(1,Math.min(c.width,r.x+Math.abs(p.x-d.x))-r.x);r.h=Math.max(1,Math.min(c.height,r.y+Math.abs(p.y-d.y))-r.y)}
-  drawHdrCrop();
- };
- const stop=()=>{hdrCropDrag=null};c.onpointerup=stop;c.onpointercancel=stop;
+  const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;drawHdrCrop();
+  const ratio=3.15,pos=e=>{const b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*c.width/b.width,y:(e.clientY-b.top)*c.height/b.height}};
+  c.onpointerdown=e=>{const p=pos(e),r=hdrCropRect,z=Math.max(28,c.width/24);
+   const corners=[[r.x,r.y,'tl'],[r.x+r.w,r.y,'tr'],[r.x,r.y+r.h,'bl'],[r.x+r.w,r.y+r.h,'br']];
+   const hit=corners.find(([x,y])=>Math.abs(p.x-x)<=z&&Math.abs(p.y-y)<=z);
+   const inside=p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;
+   hdrCropDrag={mode:hit?'resize':'move',corner:hit&&hit[2],x:p.x,y:p.y,rect:{...r}};
+   if(!inside&&!hit){hdrCropDrag.x=p.x;hdrCropDrag.y=p.y}
+   c.setPointerCapture(e.pointerId);
+  };
+  c.onpointermove=e=>{if(!hdrCropDrag)return;const p=pos(e),d=hdrCropDrag,r=hdrCropRect,dx=p.x-d.x,dy=p.y-d.y;
+   if(d.mode==='move'){r.x=Math.max(0,Math.min(c.width-r.w,d.rect.x+dx));r.y=Math.max(0,Math.min(c.height-r.h,d.rect.y+dy))}
+   else{
+    let nw=d.rect.w,nh=d.rect.h,nx=d.rect.x,ny=d.rect.y;
+    if(d.corner==='br'){nw=Math.max(80,d.rect.w+dx);nh=nw/ratio}
+    if(d.corner==='tr'){nw=Math.max(80,d.rect.w+dx);nh=nw/ratio;ny=d.rect.y+d.rect.h-nh}
+    if(d.corner==='bl'){nw=Math.max(80,d.rect.w-dx);nh=nw/ratio;nx=d.rect.x+d.rect.w-nw}
+    if(d.corner==='tl'){nw=Math.max(80,d.rect.w-dx);nh=nw/ratio;nx=d.rect.x+d.rect.w-nw;ny=d.rect.y+d.rect.h-nh}
+    nw=Math.min(nw,c.width-nx,c.height*ratio);nh=nw/ratio;
+    if(nx<0){nw+=nx;nx=0;nh=nw/ratio}if(ny<0){nh+=ny;ny=0;nw=nh*ratio}
+    if(ny+nh>c.height){nh=c.height-ny;nw=nh*ratio}if(nx+nw>c.width){nw=c.width-nx;nh=nw/ratio}
+    r.x=nx;r.y=ny;r.w=nw;r.h=nh;
+   }
+   drawHdrCrop();
+  };
+  const stop=()=>{hdrCropDrag=null};c.onpointerup=stop;c.onpointercancel=stop;
 }
 function saveHdrCrop(){
  if(!hdrCropImage||!hdrCropRect)return toast('Sélectionnez la zone à conserver.');
@@ -900,7 +919,7 @@ if(panel=='key')h=`<b>Votre clé de récupération</b><p>Notez-la : elle permet 
 if(panel=='sig'||panel=='sigDoc')h=`<div class="sig-head"><b>${panel=='sigDoc'?(sigTarget=='clientSig'?'Signature du client':'Signature du commerçant'):'Ma signature'}</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
 if(panel=='exp')h=`<b>Exporter mes données</b><p><small>Copiez ce contenu pour le conserver.</small></p><textarea id=ex readonly>${esc(JSON.stringify(D,null,1).replace(/data:image[^"]+/g,'[image]'))}</textarea><button class=btn onclick="try{$('#ex').select();navigator.clipboard.writeText($('#ex').value);toast('Copié.')}catch(e){toast('Sélectionnez puis copiez le texte.')}">Copier</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Fermer</button>`;
 if(panel=='pw')h=`<b>Modifier le mot de passe</b><label>Nouveau mot de passe</label><input id=np type=password><button class=btn onclick="chpw()">Enregistrer</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
-if(panel=='cropHdr')h=`<b>Recadrer l’en-tête</b><p><small>Déplacez la zone avec le doigt. Faites glisser le petit carré en bas à droite pour la redimensionner. Touchez ailleurs pour tracer une nouvelle zone.</small></p><canvas id=hdrCropCanvas class=hdr-crop-canvas></canvas><div class=row style="margin-top:12px"><button class=gh style="color:var(--t)" onclick="hdrCropImage=null;hdrCropRect=null;panel=null;R()">Annuler</button><button class=btn onclick="saveHdrCrop()">Valider le recadrage</button></div>`;
+if(panel=='cropHdr')h=`<h2 class="hdr-crop-title">Recadrer l’en-tête</h2><div class="hdr-crop-stage"><canvas id=hdrCropCanvas class=hdr-crop-canvas></canvas></div><p><small>Déplace la sélection et utilise les quatre poignées pour l’agrandir ou la réduire. Le format de l’en-tête reste proportionnel.</small></p><div class="hdr-crop-actions"><button class=gh onclick="hdrCropImage=null;hdrCropRect=null;panel=null;R()">Annuler</button><button class=btn onclick="saveHdrCrop()">Valider le recadrage</button></div>`;
 return`<div class=ov><div class=card>${h}</div></div>`}
 function sig(clear){const c=$('#sc'),x=c.getContext('2d');if(clear)return x.clearRect(0,0,c.width,c.height);const data=c.toDataURL('image/png');if(panel=='sigDoc'){view[sigTarget]=data;save();panel=null;R();toast('Signature enregistrée sur le document.');return}D.biz.sig=data;save();panel=null;R()}
 function initSig(){const c=$('#sc');if(!c)return;const x=c.getContext('2d'),p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let d=0;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#14213d';
