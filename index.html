@@ -888,27 +888,23 @@ function drawHdrCrop(){
 }
 function initHdrCrop(){
   const c=$('#hdrCropCanvas');if(!c||!hdrCropImage)return;drawHdrCrop();
-  const ratio=3.15,pos=e=>{const b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*c.width/b.width,y:(e.clientY-b.top)*c.height/b.height}};
-  c.onpointerdown=e=>{const p=pos(e),r=hdrCropRect,z=Math.max(28,c.width/24);
+  const pos=e=>{const b=c.getBoundingClientRect(),scale=Math.min(b.width/c.width,b.height/c.height),dw=c.width*scale,dh=c.height*scale,ox=(b.width-dw)/2,oy=(b.height-dh)/2;return{x:Math.max(0,Math.min(c.width,(e.clientX-b.left-ox)/scale)),y:Math.max(0,Math.min(c.height,(e.clientY-b.top-oy)/scale))}};
+  c.onpointerdown=e=>{const p=pos(e),r=hdrCropRect,z=Math.max(32,c.width/22);
    const corners=[[r.x,r.y,'tl'],[r.x+r.w,r.y,'tr'],[r.x,r.y+r.h,'bl'],[r.x+r.w,r.y+r.h,'br']];
    const hit=corners.find(([x,y])=>Math.abs(p.x-x)<=z&&Math.abs(p.y-y)<=z);
    const inside=p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;
    hdrCropDrag={mode:hit?'resize':'move',corner:hit&&hit[2],x:p.x,y:p.y,rect:{...r}};
-   if(!inside&&!hit){hdrCropDrag.x=p.x;hdrCropDrag.y=p.y}
    c.setPointerCapture(e.pointerId);
   };
   c.onpointermove=e=>{if(!hdrCropDrag)return;const p=pos(e),d=hdrCropDrag,r=hdrCropRect,dx=p.x-d.x,dy=p.y-d.y;
    if(d.mode==='move'){r.x=Math.max(0,Math.min(c.width-r.w,d.rect.x+dx));r.y=Math.max(0,Math.min(c.height-r.h,d.rect.y+dy))}
    else{
-    let nw=d.rect.w,nh=d.rect.h,nx=d.rect.x,ny=d.rect.y;
-    if(d.corner==='br'){nw=Math.max(80,d.rect.w+dx);nh=nw/ratio}
-    if(d.corner==='tr'){nw=Math.max(80,d.rect.w+dx);nh=nw/ratio;ny=d.rect.y+d.rect.h-nh}
-    if(d.corner==='bl'){nw=Math.max(80,d.rect.w-dx);nh=nw/ratio;nx=d.rect.x+d.rect.w-nw}
-    if(d.corner==='tl'){nw=Math.max(80,d.rect.w-dx);nh=nw/ratio;nx=d.rect.x+d.rect.w-nw;ny=d.rect.y+d.rect.h-nh}
-    nw=Math.min(nw,c.width-nx,c.height*ratio);nh=nw/ratio;
-    if(nx<0){nw+=nx;nx=0;nh=nw/ratio}if(ny<0){nh+=ny;ny=0;nw=nh*ratio}
-    if(ny+nh>c.height){nh=c.height-ny;nw=nh*ratio}if(nx+nw>c.width){nw=c.width-nx;nh=nw/ratio}
-    r.x=nx;r.y=ny;r.w=nw;r.h=nh;
+    let left=d.rect.x,right=d.rect.x+d.rect.w,top=d.rect.y,bottom=d.rect.y+d.rect.h;
+    if(d.corner==='tl'){left=Math.max(0,Math.min(right-30,d.rect.x+dx));top=Math.max(0,Math.min(bottom-20,d.rect.y+dy))}
+    if(d.corner==='tr'){right=Math.max(left+30,Math.min(c.width,d.rect.x+d.rect.w+dx));top=Math.max(0,Math.min(bottom-20,d.rect.y+dy))}
+    if(d.corner==='bl'){left=Math.max(0,Math.min(right-30,d.rect.x+dx));bottom=Math.max(top+20,Math.min(c.height,d.rect.y+d.rect.h+dy))}
+    if(d.corner==='br'){right=Math.max(left+30,Math.min(c.width,d.rect.x+d.rect.w+dx));bottom=Math.max(top+20,Math.min(c.height,d.rect.y+d.rect.h+dy))}
+    r.x=left;r.y=top;r.w=right-left;r.h=bottom-top;
    }
    drawHdrCrop();
   };
@@ -944,7 +940,7 @@ if(panel=='key')h=`<b>Votre clé de récupération</b><p>Notez-la : elle permet 
 if(panel=='sig'||panel=='sigDoc')h=`<div class="sig-head"><b>${panel=='sigDoc'?(sigTarget=='clientSig'?'Signature du client':'Signature du commerçant'):'Ma signature'}</b><button class="gh" style="color:var(--t)" onclick="panel=null;R()" aria-label="Fermer">✕</button></div><p><small>Dessinez avec le doigt ou la souris.</small></p><canvas id=sc width=600 height=240></canvas><div class="sig-actions"><button class="btn sig-clear" onclick="sig(1)">Effacer</button><button class="btn ok sig-save" onclick="sig()">Enregistrer</button></div>`;
 if(panel=='exp')h=`<b>Exporter mes données</b><p><small>Copiez ce contenu pour le conserver.</small></p><textarea id=ex readonly>${esc(JSON.stringify(D,null,1).replace(/data:image[^"]+/g,'[image]'))}</textarea><button class=btn onclick="try{$('#ex').select();navigator.clipboard.writeText($('#ex').value);toast('Copié.')}catch(e){toast('Sélectionnez puis copiez le texte.')}">Copier</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Fermer</button>`;
 if(panel=='pw')h=`<b>Modifier le mot de passe</b><label>Nouveau mot de passe</label><input id=np type=password><button class=btn onclick="chpw()">Enregistrer</button><button class=gh style="color:var(--t);width:100%" onclick="panel=null;R()">Annuler</button>`;
-if(panel=='cropHdr')h=`<h2 class="hdr-crop-title">Recadrer l’en-tête</h2><div class="hdr-crop-stage"><canvas id=hdrCropCanvas class=hdr-crop-canvas></canvas></div><p><small>Déplace la sélection et utilise les quatre poignées pour l’agrandir ou la réduire. Le format de l’en-tête reste proportionnel.</small></p><div class="hdr-crop-actions"><button class=gh onclick="hdrCropImage=null;hdrCropRect=null;panel=null;R()">Annuler</button><button class=btn onclick="saveHdrCrop()">Valider le recadrage</button></div>`;
+if(panel=='cropHdr')h=`<h2 class="hdr-crop-title">Recadrer l’en-tête</h2><div class="hdr-crop-stage"><canvas id=hdrCropCanvas class=hdr-crop-canvas></canvas></div><p><small>Déplace la sélection et utilise chacune des quatre poignées pour choisir librement sa largeur et sa hauteur.</small></p><div class="hdr-crop-actions"><button class=gh onclick="hdrCropImage=null;hdrCropRect=null;panel=null;R()">Annuler</button><button class=btn onclick="saveHdrCrop()">Valider le recadrage</button></div>`;
 return`<div class=ov><div class=card>${h}</div></div>`}
 function sig(clear){const c=$('#sc'),x=c.getContext('2d');if(clear)return x.clearRect(0,0,c.width,c.height);const data=c.toDataURL('image/png');if(panel=='sigDoc'){view[sigTarget]=data;save();panel=null;R();toast('Signature enregistrée sur le document.');return}D.biz.sig=data;save();panel=null;R()}
 function initSig(){const c=$('#sc');if(!c)return;const x=c.getContext('2d'),p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let d=0;x.lineWidth=4;x.lineCap='round';x.strokeStyle='#14213d';
