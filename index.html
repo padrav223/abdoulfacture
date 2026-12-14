@@ -759,11 +759,11 @@ main .row>div{flex:1 1 140px}
 main .card label{min-width:0}
 main .card input,main .card select{min-width:0;max-width:100%}
 .lh{display:none!important}
-.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) 36px;gap:6px;align-items:center;padding:7px 8px;border:1px solid var(--b);border-radius:11px;background:var(--bg);margin:0 0 5px}
+.ln{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr) minmax(0,.9fr) 30px;gap:5px;align-items:start;padding:6px 7px;border:1px solid var(--b);border-radius:10px;background:var(--bg);margin:0 0 5px}
 .ln-field{display:block;min-width:0;margin:0!important;color:var(--m)!important;font-size:11px!important;font-weight:750!important}
 .ln-field span{display:block;margin:0 0 3px}
-.ln-field input{width:100%;height:43px;min-height:43px!important;padding:8px 7px!important;font-size:14px!important}
-.line-delete{width:36px;height:40px;min-width:36px;display:grid;place-items:center;align-self:center;border:1px solid #fecaca;border-radius:9px;background:#fff1f2;color:#b91c1c;padding:0}
+.ln-field input{width:100%;height:38px;min-height:38px!important;padding:6px 6px!important;font-size:13px!important}
+.line-delete{width:30px;height:28px;min-width:30px;display:grid;place-items:center;align-self:start;margin-top:0;border:1px solid #fecaca;border-radius:8px;background:#fff1f2;color:#b91c1c;padding:0}
 .line-delete svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .line-delete:disabled{opacity:.35}
 .line-subtotal{grid-column:1/-1!important;text-align:right;font-size:11px!important;line-height:1.2!important;color:var(--m)!important;margin:-1px 0 0!important}
@@ -791,242 +791,21 @@ main .card input,main .card select{min-width:0;max-width:100%}
  header{padding:10px}
  header b{font-size:15px}
  header small{font-size:10px}
- .ln{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.9fr) 32px;gap:5px;padding:6px}
+ .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr) minmax(0,.9fr) 28px;gap:4px;padding:5px}
  .ln-field input{font-size:13px!important;padding:7px 5px!important}
- .line-delete{width:32px;min-width:32px;height:40px}
+ .line-delete{width:28px;min-width:28px;height:26px}
  .history-actions{gap:4px;padding:6px}
  .history-actions button{font-size:9px;min-height:46px}
  .history-actions button svg{width:18px;height:18px}
  .tt b{font-size:27px!important}
 }
 @media(max-width:350px){
- .ln{grid-template-columns:1fr 1fr 34px}
- .ln-field:nth-child(2){grid-column:1/3;grid-row:2}
- .ln-field:nth-child(3){grid-column:1/2;grid-row:1}
- .ln-field:nth-child(1){grid-column:2/3;grid-row:1}
- .line-delete{grid-column:3;grid-row:1}
- .line-subtotal{grid-column:1/-1!important}
- .history-actions button span{font-size:8px}
-}
-
-
-/* Finition professionnelle — sélecteur et document A4 */
-.doc-type-card{padding:9px!important}
-.doc-type-picker{grid-template-columns:minmax(0,1fr) 64px!important;gap:8px!important}
-.doc-type-control{min-height:56px!important;border-radius:14px!important}
-.doc-type-icon{left:13px!important;width:24px!important;height:24px!important}
-.doc-type-icon svg{width:22px!important;height:22px!important}
-main .doc-type-card .doc-type-select{
- width:100%!important;height:56px!important;min-height:56px!important;
- padding:0 42px 0 49px!important;margin:0!important;
- border:0!important;border-radius:14px!important;background:transparent!important;
- font-size:14px!important;line-height:1.2!important;font-weight:800!important;
- color:#153326!important;appearance:none!important;-webkit-appearance:none!important;
- box-shadow:none!important
-}
-.doc-type-chevron{right:12px!important;font-size:22px!important;transform:translateY(-55%)!important}
-.doc-reset{gap:3px!important;font-size:9px!important}
-.doc-reset svg{width:20px!important;height:20px!important}
-@media(max-width:390px){
- .doc-type-picker{grid-template-columns:minmax(0,1fr) 58px!important;gap:6px!important}
- main .doc-type-card .doc-type-select{padding-left:45px!important;padding-right:35px!important;font-size:13px!important}
- .doc-type-icon{left:11px!important}
-}
-@media screen{
- .pg .sheet{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 auto 14px!important;padding:14px!important}
- .pg .sheet.sm{padding:0 0 14px!important}
-}
-@media screen and (max-width:390px){
- .pg .sheet{width:100%!important;padding:11px!important}
- .pg .sheet.sm{padding:0 0 12px!important}
-}
-.sm .mh{
- box-sizing:border-box!important;display:grid!important;
- grid-template-columns:minmax(0,1fr) auto!important;
- align-items:center!important;column-gap:18px!important;row-gap:9px!important;
- padding:22px 26px 18px!important
-}
-.sm .mn{
- min-width:0!important;max-width:none!important;width:auto!important;
- font-size:clamp(18px,4vw,25px)!important;line-height:1.18!important;
- overflow-wrap:anywhere!important;text-align:left!important
-}
-.sm .mn small{display:block!important;margin-top:6px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
-.sm .mp{
- box-sizing:border-box!important;max-width:100%!important;min-width:112px!important;
- margin:0!important;padding:10px 14px!important;text-align:center!important;
- border-radius:14px!important;overflow-wrap:anywhere!important
-}
-.sm .mp b{white-space:normal!important;overflow-wrap:anywhere!important}
-.sm .mh>small{grid-column:1/-1!important;flex:none!important;width:100%!important;margin:0!important;text-align:right!important;line-height:1.35!important}
-.sheet.af-pdf-export{
- box-sizing:border-box!important;width:194mm!important;max-width:194mm!important;
- min-height:281mm!important;height:auto!important;margin:0!important;
- padding:0!important;overflow:visible!important;box-shadow:none!important
-}
-.sheet.af-pdf-export.sm .mh{padding:22px 26px 18px!important}
-@media(max-width:480px){
- .sm .mh{column-gap:10px!important;padding:18px 17px 15px!important}
- .sm .mn{font-size:18px!important}
- .sm .mp{min-width:100px!important;padding:9px 10px!important;font-size:12px!important}
-}
-
-.line-items{padding:0;margin:0 0 12px;min-width:0}\n</style>
-<meta name="theme-color" content="#087443">
-<meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./icons/abdoulfacture.svg">
-<link rel="apple-touch-icon" href="./icons/abdoulfacture.svg">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-</head><body><div id="app"></div><div id="ts"></div>
-<script>
-const $=s=>document.querySelector(s),LS=(()=>{try{localStorage.setItem('t','1');return localStorage}catch(e){return null}})(),mem={};
-const ld=(k,d)=>{try{const v=LS?LS.getItem(k):mem[k];return v?JSON.parse(v):d}catch(e){return d}};
-const sv=(k,v)=>{try{LS?LS.setItem(k,JSON.stringify(v)):mem[k]=JSON.stringify(v)}catch(e){toast('Stockage plein ou indisponible.')}};
-const TY={'Facture':'FA','Devis':'DE','Bon de livraison':'BL','Reçu de versement':'RV','Bon de commande':'BC','Facture proforma':'PF'};
-const fmt=n=>Math.round(n||0).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '),tot=l=>l.reduce((s,x)=>s+(+x.q||0)*(+x.p||0),0);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fresh=()=>({type:'Facture proforma',client:'',tel:'',lines:[{q:1,n:'',p:''}]});
-let U=null,D=null,tab='saisie',cur=fresh(),view=null,panel=null,sigTarget='merchantSig',am='in',rk='',gt='in',hq='',hf='Tout',iq='',ia=false,cq='',editDocId=null;
-const save=()=>sv('af_d_'+U,D),R=()=>render();
-function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
-async function hs(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('af:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
-const ck=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const UN=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],TN=['','','vingt','trente','quarante','cinquante','soixante'];
-function w(n,f){if(n<20)return UN[n];if(n<70){const u=n%10;return TN[n/10|0]+(u?(u==1?' et un':'-'+UN[u]):'')}
-if(n<80)return'soixante'+(n==71?' et onze':'-'+UN[n-60]);if(n<100){const u=n-80;return u?'quatre-vingt-'+UN[u]:'quatre-vingts'.slice(0,f?12:13)}
-if(n<1e3){const c=n/100|0,r=n%100,s=c>1?UN[c]+' cent':'cent';return r?s+' '+w(r,f):(c>1&&!f?s+'s':s)}
-if(n<1e6){const k=n/1e3|0,r=n%1e3,s=k>1?w(k,1)+' mille':'mille';return r?s+' '+w(r,f):s}
-const m=n/1e6|0,r=n%1e6,s=w(m)+(m>1?' millions':' million');return r?s+' '+w(r,f):s}
-const words=n=>(w(Math.round(n))+' franc'+(n>1?'s':'')+' CFA').toUpperCase();
-function note(m){D.nt.unshift({m,d:new Date().toLocaleString('fr-FR')});D.nt=D.nt.slice(0,30)}
-function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{}};D.docs||=[];D.prods||=[];D.cli||=[];D.ops||=[];D.nt||=[];D.seq||={};D.stockMoves||=[];D.docs.forEach(d=>{d.payments||=[]})}
-async function go(){
-const v=i=>(($('#'+i)||{}).value||'').trim();
-const dg=v('ph').replace(/\\D/g,'').replace(/^0+/,'');
-const cc=(v('ic').match(/\\+\\d+/)||[])[0]||'+223';
-const ph=cc+dg,us=ld('af_u',{});
-const e=m=>{const el=$('#er');if(el)el.textContent=m};
-if(dg.length<6)return e('Veuillez saisir un numéro de téléphone valide.');
-if(am=='up'){
- if(us[ph])return e('Ce numéro possède déjà un compte. Connectez-vous.');
- us[ph]={phone:ph,createdAt:new Date().toISOString()};
- sv('af_u',us);login(ph);panel=null;return R();
-}
-if(!us[ph])return e('Aucun compte associé à ce numéro. Choisissez « Créer un compte ».');
-login(ph);panel=null;return R();
-}
-function auth(){
-const o=['+223 Mali','+221 Sénégal','+225 Côte d’Ivoire','+226 Burkina Faso','+224 Guinée','+227 Niger','+228 Togo'].map(x=>`<option>${x}</option>`).join('');
-return `<div class="au auth-shell">
-<div class="auth-brand">
- <div class="auth-mark">♢</div>
- <div class="auth-wordmark">AbdoulFacture</div>
- <div class="auth-tagline">Gérez tout. Simplement.</div>
-</div>
-<div class="card auth-panel">
- <h2>${am=='up'?'Créer mon compte':'Connexion sécurisée'}</h2>
- <p class="auth-intro">${am=='up'?'Commencez avec votre numéro de téléphone.':'Retrouvez votre espace avec votre numéro de téléphone.'}</p>
- <label for="ic">Pays</label>
- <div class="row auth-input-row"><select id="ic" aria-label="Pays">${o}</select><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="70 00 00 00" aria-label="Numéro de téléphone"></div>
- <button class="btn auth-submit" onclick="go()">${am=='in'?'Se connecter':'Créer mon compte'} <span aria-hidden="true">→</span></button>
- <p class="auth-switch">${am=='in'?'Vous n’avez pas encore de compte ?':'Vous avez déjà un compte ?'} <a onclick="am='${am=='in'?'up':'in'}';R()">${am=='in'?'Créer un compte':'Se connecter'}</a></p>
- <p id="er" class="er" role="alert"></p>
- <p class="auth-footnote">Connexion par numéro uniquement. La vérification réelle du numéro sera activée avec le service d’authentification.</p>
-</div>
-</div>`;
-}
-const bn=()=>D.nt.filter(n=>!n.r).length,bell=()=>{panel='nt';D.nt.forEach(n=>n.r=1);save();R()},bellH=()=>`<button class=bell onclick="bell()">🔔${bn()?`<i>${bn()}</i>`:''}</button>`;
-const L=(i,k,v)=>{cur.lines[i][k]=v;$('#tt').textContent=fmt(tot(cur.lines))+' F CFA';document.querySelectorAll('.ln b').forEach((b,j)=>b.textContent=fmt(cur.lines[j].q*cur.lines[j].p))};
-const lines=()=>cur.lines.map((l,i)=>`<div class="ln"><label class="ln-field"><span>Qté</span><input type=number min=1 value="${l.q}" oninput="L(${i},'q',this.value)"></label><label class="ln-field"><span>Article</span><input placeholder="Désignation…" value="${esc(l.n)}" oninput="L(${i},'n',this.value)"></label><label class="ln-field"><span>Prix unitaire</span><input type=number min=0 placeholder="0" value="${l.p}" oninput="L(${i},'p',this.value)"></label><button type="button" class="line-delete" aria-label="Supprimer cette ligne" title="Supprimer la ligne" onclick="removeLine(${i})" ${cur.lines.length===1?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button><small class="line-subtotal">Sous-total <b>${fmt(l.q*l.p)}</b> F CFA</small></div>`).join('');
-function removeLine(i){if(cur.lines.length<=1)return toast('Conservez au moins une ligne.');cur.lines.splice(i,1);R()}
-function saisie(){return`<div class="card doc-type-card"><div class="doc-type-picker"><div class="doc-type-control"><span class="doc-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><select class="doc-type-select" aria-label="Type de document" onchange="cur.type=this.value;R()">${Object.keys(TY).map(k=>`<option ${k==cur.type?'selected':''}>${k}</option>`).join('')}</select><span class="doc-type-chevron" aria-hidden="true">⌄</span></div><button type="button" class="doc-reset" onclick="cur=fresh();editDocId=null;R()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><span>Réinit.</span></button></div></div>
-<div class=card><div class=row><div><label>Client</label><input placeholder="Nom…" value="${esc(cur.client)}" oninput="cur.client=this.value"></div><div><label>Tél / WhatsApp</label><input type=tel placeholder="70…" value="${esc(cur.tel)}" oninput="cur.tel=this.value"></div></div></div>
-<div class=line-items><div class=lh><span>Qté</span><span>Désignation / article</span><span>Prix unit.</span></div>${lines()}<button class=dash onclick="cur.lines.push({q:1,n:'',p:''});R()">+ Ligne</button></div>
-<div class=tt><small>Total à payer</small><b id=tt>${fmt(tot(cur.lines))} F CFA</b><button class="btn ok" onclick="valid()">Valider : ${cur.type.toLowerCase()}</button></div>`}
-function prev(){view={draft:1,type:cur.type,client:cur.client,tel:cur.tel,lines:cur.lines.map(l=>({q:+l.q||0,n:l.n,p:+l.p||0})),total:tot(cur.lines),st:D.biz.style};R()}
-function valid(){const ls=cur.lines.filter(l=>l.n.trim()&&+l.p>0&&+l.q>0);if(!ls.length)return toast('Ajoutez au moins un article avec quantité et prix.');
-if(editDocId){const i=D.docs.findIndex(x=>x.id==editDocId);if(i<0){editDocId=null;return toast('Document introuvable.');}const old=D.docs[i],updated={...old,type:cur.type,client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p}))};updated.total=tot(updated.lines);D.docs[i]=updated;editDocId=null;note('Document '+updated.num+' modifié');save();cur=fresh();view=updated;toast('Modifications enregistrées.');R();return}
-const p=TY[cur.type],n=new Date(),ds=String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0'),q=(D.seq[p+ds]||0)+1;D.seq[p+ds]=q;
-const d={id:Date.now(),type:cur.type,num:p+'-'+ds+String(q).padStart(3,'0'),date:n.toLocaleDateString('fr-FR'),client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p})),st:D.biz.style,merchantSig:D.biz.sig||'',clientSig:''};
-d.total=tot(d.lines);D.docs.unshift(d);d.payments=[];
-note(d.type+' '+d.num+' validé');save();cur=fresh();view=d;R()}
-function docM(d,dr){const b=D.biz,rows=d.lines.filter(l=>l.n||l.p).map(l=>`<div class=mr><span>${l.q}</span><span>${esc(l.n)}</span><span>${fmt(l.p)}</span><span>${fmt(l.q*l.p)}</span></div>`).join('')||'<div class=mr><span>1</span><span></span><span>0</span><span>0</span></div>';
-return`<div class="sheet sm">${dr?'<div class=wm>NON VALIDE — SPÉCIMEN</div>':''}<div class=mh><div class=mn>${dr?'•••••':esc(b.name||'Mon entreprise')}${dr?'':`<small>${esc(['Tél : '+b.tel,b.addr].filter(Boolean).join(' · '))}</small>`}</div><div class=mp><b>${d.type.toUpperCase()}</b><b>N° ${dr?'••••••':d.num}</b></div><small>${dr?'••/••/••••':d.date} · Page 1 / 1</small></div>
-<div class=mb><small>FACTURÉ À</small><b>${dr?'CLIENT MASQUÉ':esc(d.client||'CLIENT COMPTANT')}</b>${!dr&&d.tel?`<span>${esc(d.tel)}</span>`:''}</div>
-<div class="mr mt"><span>QTÉ</span><span>DESCRIPTION</span><span>PRIX UNITAIRE</span><span>TOTAL</span></div>${rows}
-<div class=ms><span>Sous-total</span><b>${fmt(d.total)} F</b></div><div class=mtot><span>TOTAL</span><b>${fmt(d.total)} F</b></div><p class=mw>${words(d.total)}</p>
-<div class=msg><div>SIGNATURE CLIENT${d.clientSig?`<img src="${d.clientSig}" style="display:block;max-width:100%;height:48px;object-fit:contain;object-position:left center">`:'<i></i>'}</div>${dr?'':'<div id=qr class=qr></div>'}<div style="text-align:right">SIGNATURE ${dr?'•••':esc((b.name||'').toUpperCase())}${(d.merchantSig||b.sig)?`<img src="${d.merchantSig||b.sig}" style="height:50px;max-width:100%;object-fit:contain;display:block;margin:6px 0 0 auto">`:'<i></i>'}</div></div><div class=mf></div></div>`}
-function docE(d,dr){const b=D.biz,rows=d.lines.filter(l=>l.n||l.p).map(l=>`<div class=er><span>${l.q}</span><span>${esc(l.n)}</span><span>${fmt(l.p)}</span><span>${fmt(l.q*l.p)}</span></div>`).join('')||'<div class=er><span>1</span><span></span><span>0</span><span>0</span></div>';
-return`<div class="sheet se">${dr?'<div class=wm>NON VALIDE — SPÉCIMEN</div>':''}<div class=en>${dr?'•••••':esc(b.name||'Mon entreprise')}${dr?'':`<small>${esc(['Tél : '+b.tel,b.addr].filter(Boolean).join(' · '))}</small>`}</div>
-<div class=ec><i>Client :</i><b>${dr?'CLIENT MASQUÉ':esc(d.client||'CLIENT COMPTANT')}</b>${!dr&&d.tel?`<i style="font-size:14px">${esc(d.tel)}</i>`:''}</div><div class=ed></div>
-<div class=em><div><i>${dr?'••/••/••••':d.date} · Page 1 / 1</i><b>N° ${dr?'••••••':d.num}</b></div><div class=et>${d.type}</div></div>
-<div class=eh><span>QTÉ</span><span>DÉSIGNATION</span><span>P.U.</span><span>MONTANT</span></div><div class=erows>${rows}</div>
-<div class=eb><div class=g><span>Total Brut</span><span>${fmt(d.total)}</span></div><div class=n><span>Net à Payer</span><span>${fmt(d.total)}</span></div></div><p class=ew>${words(d.total)}</p>
-<div class=es><div>Pour accord,${d.clientSig?`<img src="${d.clientSig}" style="display:block;max-width:100%;height:48px;object-fit:contain;object-position:left center">`:''}</div>${dr?'':'<div id=qr class=qr></div>'}<div style="text-align:right">La Direction,${(d.merchantSig||b.sig)?`<img src="${d.merchantSig||b.sig}" style="height:50px;max-width:100%;object-fit:contain;display:block;margin:6px 0 0 auto">`:''}</div></div>
-<div class=ef> • PAGE 1 / 1</div></div>`}
-function docH(d,dr){if(d.st=='m')return docM(d,dr);if(d.st=='e')return docE(d,dr);const b=D.biz,rows=d.lines.filter(l=>l.n||l.p).map(l=>`<tr><td>${l.q}</td><td>${esc(l.n)}</td><td class=r>${fmt(l.p)}</td><td class=r>${fmt(l.q*l.p)}</td></tr>`).join('')+'<tr class=fill><td></td><td></td><td></td><td></td></tr>';
-const hd=dr?'<div class=dh>•••••<hr>•••••<br><small>•••••• - Tél : •••••</small></div>':`<div class=dh>${b.hdr?`<img src="${b.hdr}" style="max-width:100%">`:`<h2>${esc(b.name||'Mon entreprise')}</h2><hr><small>${[b.spec,b.addr,'Tél : '+b.tel,b.nif&&'NIF '+b.nif,b.rccm&&'RCCM '+b.rccm].filter(Boolean).map(esc).join(' - ')}</small>`}</div>`;
-return`<div class="sheet st-${d.st}">${dr?'<div class=wm>NON VALIDE — SPÉCIMEN</div>':''}${hd}<p><b>DATE :</b> ${dr?'••/••/••••':d.date}</p><p><b>CLIENT :</b> <u>${dr?'CLIENT MASQUÉ':esc(d.client||'CLIENT COMPTANT')}</u>${!dr&&d.tel?' · '+esc(d.tel):''}</p>
-<div class=meta><span class=pill>${d.type.toUpperCase()}</span><b>N° ${dr?'••••••':d.num}</b><span>Page 1 / 1</span></div>
-<table><tr><th>Qté</th><th>Désignation</th><th>Montant</th><th>Total</th></tr>${rows}<tr class=tg><td colspan=3 class=r><b>TOTAL GÉNÉRAL</b></td><td class=r><b>${fmt(d.total)} F</b></td></tr></table>
-<div class=wd>SOMME EN TOUTES LETTRES :<br><i><b>${words(d.total)}</b></i></div>
-<div class=sg><div>SIGNATURE DU CLIENT${d.clientSig?`<img src="${d.clientSig}" style="display:block;max-width:100%;height:48px;object-fit:contain;object-position:left center">`:'<span class=ln0>..................</span>'}</div>${dr?'':'<div id=qr class=qr></div>'}<div>LE DIRECTEUR (LA BOUTIQUE)${(d.merchantSig||b.sig)?`<br><img src="${d.merchantSig||b.sig}" style="height:56px;max-width:100%;object-fit:contain">`:'<span class=ln0>cachet &amp; signature</span>'}</div></div>
-<footer>Document créé avec AbdoulFacture<span>Page 1 / 1</span></footer></div>`}
-function qr(d){const el=$('#qr');if(!el)return;if(typeof qrcode=='undefined'){el.textContent='QR indisponible';return}
-const s=['AF',d.num,d.date,d.total+' XOF',D.biz.name||'',ck(JSON.stringify(d.lines)+d.total)].join('|'),q=qrcode(0,'M');q.addData(s);q.make();el.innerHTML=q.createSvgTag(3,0)+'<small>RÉFÉRENCE DOCUMENT</small>'}
-function renderDocSheet(d,dr){return docH(d,dr)}
-function docView(){
- const d=view,dr=d.draft,paid=(d.payments||[]).reduce((a,p)=>a+(+p.amount||0),0),due=Math.max(0,(+d.total||0)-paid);
- const top=`<div class=top><button class=gh style="color:#fff" onclick="view=null;R()">← Fermer</button><span class=sp></span>${bellH()}${dr?'<span style="font-size:12px">🔒 Envoi après validation</span>':''}</div>`;
- const actions=dr?'':`${d.type==='Facture'?`<div class="payment-summary"><b>Suivi du règlement</b><span>Payé : ${fmt(paid)} F CFA</span><span>Reste : ${fmt(due)} F CFA</span><button class="ab2" onclick="panel='payment';R()">＋ Enregistrer un paiement</button></div>`:''}<div class=acts><button class="ab2 print" onclick="printDoc()">🖨️ Imprimer</button><button class="ab2 wa" onclick="sharePdf()">💬 WhatsApp PDF</button><button class=ab2 onclick="sharePdf()">↗️ Partager PDF</button><button class=ab2 onclick="dup()">Dupliquer</button></div><div class=doc-sign-tools><button class="ab2 ${(d.merchantSig||D.biz.sig)?'signed':''}" onclick="openSign('merchantSig')">${(d.merchantSig||D.biz.sig)?'✓ Commerçant signé':'✍️ Signature commerçant'}</button><button class="ab2 ${d.clientSig?'signed':''}" onclick="openSign('clientSig')">${d.clientSig?'✓ Client signé':'✍️ Signature client'}</button></div>`;
- const notice=dr?'<div class=ban>Aperçu brouillon — document non validé</div>':'';
- const next=dr?`<button class="btn ok" onclick="view=null;valid()">Valider : ${d.type.toLowerCase()}</button><button class="btn" style="background:var(--m)" onclick="view=null;R()">Modifier les informations</button>`:`<button class=dash onclick="view=null;tab='saisie';cur=fresh();R()">+ Nouvelle facture / opération</button>`;
- return `${top}<div class=pg>${notice}${actions}${renderDocSheet(d,dr)}${next}</div>`;
-}
-const docText=d=>[D.biz.name||'AbdoulFacture',`${d.type} N° ${d.num} du ${d.date}`,`Client : ${d.client||'Client comptant'}`,'',...d.lines.map(l=>`• ${l.q} × ${l.n} — ${fmt(l.q*l.p)} F`),'',`Total : ${fmt(d.total)} F CFA`].join('\n');
-const waUrl=d=>{const g=String(d.tel||'').replace(/\D/g,'').replace(/^0+/,'');return'https://wa.me/'+(g.length==8?'223'+g:g)+'?text='+encodeURIComponent(docText(d))};
-function printDoc(){window.print()}
-function openSign(target){if(!view||view.draft)return;sigTarget=target;panel='sigDoc';R()}
-function pdfName(d){return ('AbdoulFacture-'+(d.num||'document')).replace(/[^a-z0-9-]/gi,'-')+'.pdf'}
-async function makePdf(){const el=document.querySelector('.sheet');if(!el)throw new Error('Document introuvable');if(typeof html2pdf==='undefined')throw new Error('Le module PDF est indisponible. Vérifiez la connexion internet puis réessayez.');el.classList.add('af-pdf-export');try{return await html2pdf().set({margin:8,filename:pdfName(view),image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:794},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(el).outputPdf('blob')}finally{el.classList.remove('af-pdf-export')}}
-function savePdf(blob,d){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=pdfName(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
-async function sharePdf(){const d=view;if(!d||d.draft)return;try{toast('Préparation du PDF…');const blob=await makePdf(),file=new File([blob],pdfName(d),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:d.num,text:'Document '+d.num})}else{savePdf(blob,d);toast('PDF téléchargé. Joignez-le dans WhatsApp.')}}catch(e){if(e&&e.name==='AbortError')return;console.error(e);toast(e.message||'Impossible de créer le PDF.')}}
-function dup(){cur={type:view.type,client:view.client,tel:view.tel,lines:view.lines.map(l=>({...l}))};view=null;tab='saisie';toast('Document dupliqué en brouillon.');R()}
-async function shr(){const d=view,t=docText(d);try{if(navigator.share)await navigator.share({title:d.num,text:t});else{await navigator.clipboard.writeText(t);toast('Résumé copié.')}}catch(e){toast('Partage annulé ou indisponible ici.')}}
-function openHistoryDoc(id){view=D.docs.find(x=>x.id==id)||null;if(view)R();}
-function editHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return toast('Document introuvable.');editDocId=d.id;cur={type:d.type,client:d.client||'',tel:d.tel||'',lines:(d.lines||[]).map(l=>({q:+l.q||1,n:l.n||'',p:+l.p||0}))};view=null;panel=null;tab='saisie';R();scrollTo(0,0);}
-function deleteHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return;if(!confirm('Supprimer définitivement le document '+(d.num||'')+' ? Cette action est irréversible.'))return;D.docs=D.docs.filter(x=>x.id!=id);save();if(view&&view.id==id)view=null;toast('Document supprimé.');R();}
-async function shareHistoryDoc(id){const d=D.docs.find(x=>x.id==id);if(!d)return toast('Document introuvable.');view=d;R();await sharePdf();}
-function hlist(){const f=D.docs.filter(d=>{const s=[d.client,d.num,d.tel,d.date].join(' ').toLowerCase();return (hf=='Tout'||d.type==hf)&&(!hq||s.includes(hq.toLowerCase()))});
-return f.length?f.map(d=>`<article class="history-item"><button type="button" class="history-open" onclick="openHistoryDoc(${d.id})"><span class=history-item-top><b>${esc(d.num||'Document')}</b><span class=history-type>${esc(d.type||'Document')}</span></span><span class=history-item-bottom><span class=history-client>${esc(d.client||'Client comptant')}<small>${esc(d.date||'')}</small></span><span class=history-total>${fmt(d.total)} <small>FCFA</small></span></span></button><div class="history-actions"><button type="button" aria-label="Voir la facture" title="Voir" onclick="openHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>Voir</span></button><button type="button" aria-label="Modifier la facture" title="Modifier" onclick="editHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg><span>Modifier</span></button><button type="button" aria-label="Partager la facture en PDF" title="WhatsApp / PDF" onclick="shareHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9 8.5c.4 2 2.1 3.7 4.5 4.5l1.2-1.1 2 1c-.2 1.4-1.1 2-2.3 2-3.5-.3-6.4-3.2-6.7-6.7 0-1.2.6-2.1 2-2.3l1 2L9 8.5Z"/></svg><span>WhatsApp</span></button><button type="button" class="danger" aria-label="Supprimer la facture" title="Supprimer" onclick="deleteHistoryDoc(${d.id})"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg><span>Supprimer</span></button></div></article>`).join(''):'<div class=history-empty><b>Aucun document trouvé</b><span>Modifiez votre recherche ou choisissez un autre filtre.</span></div>'}
-const hist=()=>`<section class=history-page><div class=history-heading><div><h2>Historique</h2><p>Retrouvez et consultez vos documents.</p></div><span class=history-count>${D.docs.length} document(s)</span></div><div class=history-tools><label class=history-search><span aria-hidden=true>⌕</span><input placeholder="Rechercher un client, numéro, téléphone…" value="${esc(hq)}" oninput="hq=this.value;$('#hl').innerHTML=hlist()"></label><div class=history-filter-label>Filtrer par type</div><div class=history-filters>${['Tout',...Object.keys(TY)].map(k=>`<button type=button class="${k==hf?'on':''}" onclick="hf='${k}';R()">${k=='Tout'?'Tous':k}</button>`).join('')}</div></div><div class=history-results><div class=history-results-title><b>Documents</b><small>${D.docs.length} au total</small></div><div id=hl>${hlist()}</div></div></section>`;
-function addOp(){const l=$('#ol').value.trim(),m=+$('#om').value;if(!l||!(m>0))return toast('Libellé et montant requis.');D.ops.unshift({id:Date.now(),k:gt,l,m,d:new Date().toLocaleDateString('fr-FR')});save();R()}
-function gest(){const s=k=>D.ops.filter(o=>o.k==k).reduce((a,o)=>a+o.m,0),N={in:'Entrées',out:'Sorties',debt:'Dettes',adv:'Avances'},l=D.ops.filter(o=>o.k==gt);
-return`<div class="card big"><small style="color:#fffa">Caisse (solde net)</small><b>${fmt(s('in')-s('out'))} F CFA</b><span>Entrées : +${fmt(s('in'))} F | Sorties : −${fmt(s('out'))} F</span></div>
-<div class=row><div class="card k"><small>Total dettes</small><b>${fmt(s('debt'))} F</b></div><div class="card k"><small>Total avances</small><b>${fmt(s('adv'))} F</b></div></div>
-<div class=chips>${Object.keys(N).map(k=>`<button class="${k==gt?'on':''}" onclick="gt='${k}';R()">${N[k]}</button>`).join('')}</div>
-<div class=card><small>Ajouter dans : ${N[gt]}</small><div class=row><input id=ol placeholder="Libellé"><input id=om type=number min=0 placeholder="Montant"><button class=btn style="margin:0;width:auto" onclick="addOp()">Ajouter</button></div></div>
-${l.length?l.map(o=>`<div class=it><b>${esc(o.l)}</b><b>${fmt(o.m)} F</b><span>${o.d}</span><a style="margin:0;text-align:right" onclick="D.ops=D.ops.filter(x=>x.id!=${o.id});save();R()">Retirer</a></div>`).join(''):`<div class=emp>Aucune opération enregistrée dans « ${N[gt]} »</div>`}`}
-function addP(){const g=i=>$('#'+i).value.trim(),n=g('pn'),p=+g('pp'),a=+g('pa')||0,stock=+g('ps')||0;if(!n||!(p>0)||a<0||stock<0)return toast('Vérifiez le nom, les prix et le stock.');const id=Date.now();D.prods.unshift({id,n,p,a,c:g('pc')||'Général',s:stock});D.stockMoves||=[];if(stock)D.stockMoves.unshift({id:id+1,productId:id,product:n,kind:'in',qty:stock,reason:'Stock initial',date:new Date().toLocaleString('fr-FR')});save();ia=false;R()}
-function inv(){const f=D.prods.filter(x=>!iq||(x.n+x.c).toLowerCase().includes(iq.toLowerCase())),low=D.prods.filter(x=>(+x.s||0)<=2).length;
-return`<div class=card><div class=row><b style="flex:1">Inventaire et prix</b><button class=ic style="background:var(--p)" onclick="ia=!ia;R()">${ia?'Fermer':'+ Produit'}</button></div>
-${ia?`<label>Nom du produit *</label><input id=pn placeholder="Ex : Ciment CPJ 45"><div class=row><div><label>Prix de vente (F) *</label><input id=pp type=number min=0 placeholder="Obligatoire"></div><div><label>Prix d’achat (F)</label><input id=pa type=number min=0 placeholder="Optionnel"></div></div><div class=row><div><label>Catégorie</label><input id=pc value="Général"></div><div><label>Stock initial</label><input id=ps type=number min=0 placeholder="0"></div></div><button class=btn onclick="addP()">Ajouter au catalogue</button>`:''}
-<div class="inventory-summary"><span>${D.prods.length} produit(s)</span><span>${low} stock(s) faible(s) ≤ 2</span></div><input style="margin-top:10px" placeholder="Rechercher un produit…" value="${esc(iq)}" oninput="iq=this.value;$('#pl').innerHTML=plist()"></div><div id=pl>${plist()}</div><div class=card style="margin-top:12px"><b>Historique des mouvements de stock</b>${(D.stockMoves||[]).length?(D.stockMoves||[]).slice(0,30).map(m=>`<div class=it><b>${esc(m.product)}</b><b>${m.kind==='in'?'+':'−'}${m.qty}</b><span>${esc(m.reason)} · ${esc(m.date)}</span></div>`).join(''):'<div class=emp>Aucun mouvement enregistré.</div>'}</div>`}
-function plist(){const f=D.prods.filter(x=>!iq||(x.n+x.c).toLowerCase().includes(iq.toLowerCase()));return f.length?f.map(x=>`<div class=it><b>${esc(x.n)}</b><b>${fmt(x.p)} F</b><span>${esc(x.c)} · achat ${x.a?fmt(x.a)+' F':'—'} · stock ${x.s}</span><div class="product-actions"><button type=button onclick="openProduct(${x.id})">Modifier</button><button type=button onclick="openStock(${x.id})">Stock +/−</button><button type=button onclick="removeProduct(${x.id})">Supprimer</button></div></div>`).join(''):'<div class=emp>Aucun produit trouvé</div>'}
-let hdrCropImage=null,hdrCropRect=null,hdrCropDrag=null;
-function hdrImg(i){
- const f=i.files&&i.files[0];if(!f)return;
- if(!f.type.startsWith('image/')){toast('Choisissez une image.');return}
- const r=new FileReader();
- r.onload=()=>{const m=new Image();m.onload=()=>{
-  hdrCropImage=m;
-  const w=Math.min(1000,m.naturalWidth),h=Math.min(1200,m.naturalHeight*w/m.naturalWidth);
-  const s=Math.min(w/m.naturalWidth,h/m.naturalHeight);
-  hdrCropImage._w=Math.round(m.naturalWidth*s);hdrCropImage._h=Math.round(m.naturalHeight*s);
-  const ratio=3.15;let cw=Math.min(hdrCropImage._w*.76,hdrCropImage._h*.76*ratio);let ch=cw/ratio;if(ch>hdrCropImage._h*.76){ch=hdrCropImage._h*.76;cw=ch*ratio}hdrCropRect={x:(hdrCropImage._w-cw)/2,y:(hdrCropImage._h-ch)/2,w:cw,h:ch};
-  panel='cropHdr';R();
+  .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,.85fr) 26px;gap:3px;padding:4px}
+  .ln-field{font-size:10px!important}
+  .ln-field input{font-size:12px!important;padding:5px 4px!important}
+  .line-delete{width:26px;min-width:26px;height:25px}
+  .line-subtotal{grid-column:1/-1!important}
+  .history-actions button span{font-size:8px}
  };m.onerror=()=>toast('Impossible de lire cette image.');m.src=r.result};
  r.readAsDataURL(f);i.value='';
 }
