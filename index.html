@@ -1067,6 +1067,39 @@ main .doc-type-card .doc-type-select{
  .sheet .sg,.sheet.sm .msg,.sheet.se .es{break-inside:avoid!important;page-break-inside:avoid!important;margin-top:30px!important}
 }
 
+
+/* Totaux compacts et cohérents sur les trois factures */
+.sheet.st-c .fill{display:none!important}
+.sheet.st-c table tr.tg td{height:auto!important;padding:10px 8px!important;line-height:1.3!important;font-size:13px!important}
+.sheet.st-c .wd{margin:12px 0 0!important;padding:9px 12px!important;line-height:1.4!important}
+.sheet.sm .ms{margin:10px 14px 0!important;padding:7px 12px!important;min-height:0!important;line-height:1.3!important;font-size:12px!important}
+.sheet.sm .mtot{
+ width:min(100% - 28px,360px)!important;min-height:0!important;
+ margin:6px 14px 0 auto!important;padding:10px 14px!important;
+ border-radius:10px!important;gap:12px!important;line-height:1.3!important;
+}
+.sheet.sm .mtot span{font-size:12px!important;font-weight:700!important}
+.sheet.sm .mtot b{font-size:18px!important;line-height:1.2!important}
+.sheet.sm .mw{margin:7px 14px 0!important;line-height:1.4!important}
+.sheet.se .erows{min-height:0!important}
+.sheet.se .eb{
+ display:block!important;width:min(100% - 16px,330px)!important;
+ margin:14px 8px 0 auto!important;padding:9px 13px!important;
+ border-radius:7px!important;line-height:1.25!important;
+}
+.sheet.se .eb>div{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;min-height:0!important}
+.sheet.se .eb .g{padding:0 0 6px!important;font-size:12px!important}
+.sheet.se .eb .n{padding:6px 0 0!important;font-size:16px!important}
+.sheet.se .eb .n span:last-child{font-size:16px!important;font-weight:700!important}
+.sheet.se .ew{margin:7px 8px 0!important;line-height:1.4!important}
+@media print{
+ .sheet.st-c .fill{display:none!important}
+ .sheet.st-c table tr.tg td{height:auto!important;padding:10px 8px!important}
+ .sheet.sm .ms{margin-top:8px!important;padding:6px 12px!important}
+ .sheet.sm .mtot{width:330px!important;max-width:calc(100% - 28px)!important;margin:6px 14px 0 auto!important;padding:9px 13px!important}
+ .sheet.se .eb{width:330px!important;max-width:calc(100% - 16px)!important;margin:14px 8px 0 auto!important;padding:9px 13px!important}
+}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
