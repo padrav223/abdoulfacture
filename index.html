@@ -672,6 +672,22 @@ nav button.on .nav-ico{
 
 
 .hdr-crop-canvas{display:block;width:100%;max-height:58vh;object-fit:contain;background:#101827;border-radius:12px;touch-action:none;border:1px solid var(--b)}
+
+/* Sélecteur de document inspiré d'une barre de choix premium, palette AbdoulFacture */
+.doc-type-card{padding:12px!important}
+.doc-type-picker{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:stretch}
+.doc-type-control{position:relative;min-width:0;min-height:64px;display:flex;align-items:center;border:1px solid #dce9df;border-radius:17px;background:#f8fcf9;overflow:hidden}
+.doc-type-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;color:#16834a;pointer-events:none}
+.doc-type-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.doc-type-select{width:100%;height:64px;min-height:64px!important;padding:0 38px 0 53px!important;border:0!important;border-radius:17px!important;background:transparent!important;color:#153326!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.02em;appearance:none;-webkit-appearance:none;box-shadow:none!important}
+.doc-type-chevron{position:absolute;right:15px;top:50%;transform:translateY(-65%);font-size:25px;line-height:1;color:#819287;pointer-events:none}
+.doc-reset{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:0;border-left:1px solid #e3eee6;border-radius:0;background:transparent;color:#718276;font-size:10px;font-weight:800;text-transform:uppercase}
+.doc-reset svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.doc-reset:active{color:#16834a}
+nav button.on .nav-ico{background:#e8f5ec!important;color:#16834a!important;box-shadow:0 5px 13px rgba(8,116,67,.16)!important}
+nav button.on .nav-ico svg{stroke:#16834a!important}
+@media(max-width:390px){.doc-type-picker{grid-template-columns:minmax(0,1fr) 62px;gap:7px}.doc-type-select{font-size:13px!important;padding-left:47px!important}.doc-type-icon{left:12px}}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
@@ -741,7 +757,7 @@ return `<div class="au auth-shell">
 const bn=()=>D.nt.filter(n=>!n.r).length,bell=()=>{panel='nt';D.nt.forEach(n=>n.r=1);save();R()},bellH=()=>`<button class=bell onclick="bell()">🔔${bn()?`<i>${bn()}</i>`:''}</button>`;
 const L=(i,k,v)=>{cur.lines[i][k]=v;$('#tt').textContent=fmt(tot(cur.lines))+' F CFA';document.querySelectorAll('.ln b').forEach((b,j)=>b.textContent=fmt(cur.lines[j].q*cur.lines[j].p))};
 const lines=()=>cur.lines.map((l,i)=>`<div class=ln><input type=number min=0 value="${l.q}" oninput="L(${i},'q',this.value)"><input placeholder="Article…" value="${esc(l.n)}" oninput="L(${i},'n',this.value)"><input type=number min=0 placeholder="0" value="${l.p}" oninput="L(${i},'p',this.value)"><small>Sous-total <b>${fmt(l.q*l.p)}</b> F</small>${cur.lines.length>1?`<a onclick="cur.lines.splice(${i},1);R()">Retirer</a>`:''}</div>`).join('');
-function saisie(){return`<div class=card><div class=row><select onchange="cur.type=this.value;R()">${Object.keys(TY).map(k=>`<option ${k==cur.type?'selected':''}>${k}</option>`).join('')}</select><button class=gh style="color:var(--t)" onclick="cur=fresh();R()">Réinit.</button></div></div>
+function saisie(){return`<div class="card doc-type-card"><div class="doc-type-picker"><div class="doc-type-control"><span class="doc-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><select class="doc-type-select" aria-label="Type de document" onchange="cur.type=this.value;R()">${Object.keys(TY).map(k=>`<option ${k==cur.type?'selected':''}>${k}</option>`).join('')}</select><span class="doc-type-chevron" aria-hidden="true">⌄</span></div><button type="button" class="doc-reset" onclick="cur=fresh();R()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><span>Réinit.</span></button></div></div>
 <div class=card><div class=row><div><label>Client</label><input placeholder="Nom…" value="${esc(cur.client)}" oninput="cur.client=this.value"></div><div><label>Tél / WhatsApp</label><input type=tel placeholder="70…" value="${esc(cur.tel)}" oninput="cur.tel=this.value"></div></div></div>
 <div class=card><div class=lh><span>Qté</span><span>Désignation / article</span><span>Prix unit.</span></div>${lines()}<button class=dash onclick="cur.lines.push({q:1,n:'',p:''});R()">+ Ligne</button></div>
 <div class=tt><small>Total à payer</small><b id=tt>${fmt(tot(cur.lines))} F CFA</b><button class="btn ok" onclick="valid()">Valider : ${cur.type.toLowerCase()}</button></div>`}
