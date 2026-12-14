@@ -885,6 +885,30 @@ main .doc-type-card .doc-type-select{
  main .line-items .ln{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr) minmax(0,.8fr) 26px!important;gap:3px!important}
 }
 
+
+/* Facture E : totaux compacts, sans étirement vertical de la feuille */
+.sheet.se .erows{min-height:0!important}
+.sheet.se .eh{margin-top:16px!important;padding-bottom:8px!important}
+.sheet.se .er{padding:8px 6px!important;font-size:14px!important}
+.sheet.se .eb{
+ box-sizing:border-box!important;width:min(100% - 16px,360px)!important;
+ margin:18px 8px 0 auto!important;padding:12px 16px!important;
+ border-radius:8px!important
+}
+.sheet.se .eb>div{min-height:0!important;line-height:1.35!important}
+.sheet.se .eb .g{padding-bottom:8px!important}
+.sheet.se .eb .n{padding-top:8px!important;font-size:18px!important}
+.sheet.se .ew{margin:8px 8px 0!important;line-height:1.45!important}
+.sheet.se .es{margin:24px 8px 0!important;gap:12px!important}
+.sheet.se .es>div{min-height:64px!important;font-size:14px!important}
+.sheet.se .ef{margin:18px 8px 0!important;padding-top:12px!important}
+@media print{
+ .sheet.se .erows{min-height:0!important}
+ .sheet.se .eb{width:360px!important;max-width:calc(100% - 16px)!important;margin:18px 8px 0 auto!important;padding:12px 16px!important}
+ .sheet.se .es{margin-top:24px!important}
+ .sheet.se .ef{margin-top:18px!important;padding-top:12px!important}
+}
+
 </style>
 <meta name="theme-color" content="#087443">
 <meta name="description" content="AbdoulFacture — facturation et gestion commerciale pour les entreprises au Mali.">
