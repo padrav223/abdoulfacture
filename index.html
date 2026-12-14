@@ -1101,22 +1101,25 @@ main .doc-type-card .doc-type-select{
 }
 
 
-/* Bloc de montants commun aux trois modèles : compact et aligné à droite */
+/* Totaux volontairement étroits : petit bloc à droite, sur les trois factures */
 .sheet .af-totals{
- box-sizing:border-box!important;width:260px!important;max-width:calc(100% - 16px)!important;
- margin:12px 8px 0 auto!important;padding:9px 12px!important;
- background:#f8fafc!important;border:1px solid #dbe2ea!important;border-radius:8px!important;
- color:#334155!important;font:12px/1.3 system-ui,sans-serif!important;
+ display:block!important;box-sizing:border-box!important;
+ width:180px!important;min-width:0!important;max-width:180px!important;
+ margin:10px 8px 0 auto!important;padding:7px 9px!important;
+ background:#f8fafc!important;border:1px solid #dbe2ea!important;border-radius:6px!important;
+ color:#334155!important;font:10px/1.2 system-ui,sans-serif!important;
 }
 .sheet .af-totals>div{
- display:flex!important;justify-content:space-between!important;align-items:center!important;
- gap:12px!important;min-height:0!important;padding:4px 0!important;
+ display:flex!important;width:100%!important;box-sizing:border-box!important;
+ justify-content:space-between!important;align-items:center!important;
+ gap:5px!important;min-height:0!important;padding:3px 0!important;
 }
-.sheet .af-totals>div+div{border-top:1px solid #dbe2ea!important;margin-top:3px!important;padding-top:7px!important}
-.sheet .af-totals b{font-size:13px!important;font-weight:700!important;white-space:nowrap!important}
-.sheet .af-totals .af-net b{font-size:16px!important;color:#14213d!important}
+.sheet .af-totals>div+div{border-top:1px solid #dbe2ea!important;margin-top:2px!important;padding-top:5px!important}
+.sheet .af-totals span{font-size:10px!important;white-space:nowrap!important}
+.sheet .af-totals b{font-size:10px!important;font-weight:700!important;white-space:nowrap!important}
+.sheet .af-totals .af-net b{font-size:12px!important;color:#14213d!important}
 @media print{
- .sheet .af-totals{width:260px!important;max-width:calc(100% - 16px)!important;margin:12px 8px 0 auto!important;padding:9px 12px!important}
+ .sheet .af-totals{width:180px!important;min-width:0!important;max-width:180px!important;margin:10px 8px 0 auto!important;padding:7px 9px!important}
 }
 
 </style>
