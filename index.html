@@ -1170,10 +1170,10 @@ if(dg.length<6)return e('Veuillez saisir un numéro de téléphone valide.');
 if(am=='up'){
  if(us[ph])return e('Ce numéro possède déjà un compte. Connectez-vous.');
  us[ph]={phone:ph,createdAt:new Date().toISOString()};
- sv('af_u',us);await await login(ph);panel=null;return R();
+ sv('af_u',us);await login(ph);panel=null;return R();
 }
 if(!us[ph])return e('Aucun compte associé à ce numéro. Choisissez « Créer un compte ».');
-login(ph);panel=null;return R();
+await login(ph);panel=null;return R();
 }
 function auth(){
 const o=['+223 Mali','+221 Sénégal','+225 Côte d’Ivoire','+226 Burkina Faso','+224 Guinée','+227 Niger','+228 Togo'].map(x=>`<option>${x}</option>`).join('');
