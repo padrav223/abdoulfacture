@@ -1,7 +1,7 @@
-const CACHE_NAME = "abdoulfacture-pwa-v46";
+const CACHE_NAME = "abdoulfacture-pwa-v47";
 const APP_SHELL = [
-  "./",
-  "./index.html",
+  "./?af-v=47",
+  "./index.html?af-v=47",
   "./AbdoulFacture-UX-UI.html",
   "./manifest.webmanifest",
   "./icons/abdoulfacture.svg"
@@ -37,6 +37,21 @@ self.addEventListener("fetch", event => {
         }
         return response;
       }))
+    );
+    return;
+  }
+
+  // For page navigations, prefer the live HTML so users don't remain stuck
+  // on an outdated invoice renderer from the previous PWA cache.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+        }
+        return response;
+      }).catch(() => caches.match("./index.html").then(cached => cached || caches.match("./?af-v=47")))
     );
     return;
   }
