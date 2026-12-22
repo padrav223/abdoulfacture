@@ -1166,8 +1166,8 @@ function note(m){D.nt.unshift({m,d:new Date().toLocaleString('fr-FR')});D.nt=D.n
 async function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{}};D.docs||=[];D.prods||=[];D.cli||=[];D.ops||=[];D.nt||=[];D.seq||={};D.stockMoves||=[];D.docs.forEach(d=>{d.payments||=[]});afCloudPause=true;try{const found=await afCloudLoad(p);if(!found)await afCloudPush(p,D);toast('Synchronisation cloud activée sur cet appareil.')}catch(e){console.warn('Cloud auth/sync:',e);toast('Cloud non disponible. Vos données restent sur cet appareil.')}finally{afCloudPause=false}save();}
 async function go(){
 const v=i=>(($('#'+i)||{}).value||'').trim();
-const dg=v('ph').replace(/\\D/g,'').replace(/^0+/,'');
-const cc=(v('ic').match(/\\+\\d+/)||[])[0]||'+223';
+const dg=v('ph').replace(/\D/g,'').replace(/^0+/,'');
+const cc=(v('ic').match(/\+\d+/)||[])[0]||'+223';
 const ph=cc+dg,us=ld('af_u',{});
 const e=m=>{const el=$('#er');if(el)el.textContent=m};
 if(dg.length<6)return e('Veuillez saisir un numéro de téléphone valide.');
