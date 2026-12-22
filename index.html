@@ -1384,6 +1384,23 @@ window.addEventListener('offline',()=>{afSyncState='offline';const el=$('#afSync
 window.addEventListener('online',()=>{if(U&&D)afSyncNow(true);else{afSyncState='pending';R()}});
 const s0=ld('af_s',null);if(s0&&ld('af_u',{})[s0])login(s0).then(()=>R());R();
 </script>
+
+<script>
+(function(){
+ let lastExitBack=0;
+ function keepBackEntry(){try{history.pushState({afBackGuard:true},'',location.href)}catch(e){}}
+ keepBackEntry();
+ window.addEventListener('popstate',function(){
+  if(typeof panel!=='undefined'&&panel){panel=null;R();keepBackEntry();return;}
+  if(typeof view!=='undefined'&&view){view=null;R();keepBackEntry();return;}
+  const now=Date.now();
+  if(now-lastExitBack<2200){lastExitBack=0;return;}
+  lastExitBack=now;
+  if(typeof toast==='function')toast('Appuyez encore une fois sur Retour pour quitter AbdoulFacture.');
+  keepBackEntry();
+ });
+})();
+</script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA : service worker non enregistré', err)));
