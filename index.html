@@ -1242,7 +1242,7 @@ async function valid(){const ls=cur.lines.filter(l=>l.n.trim()&&+l.p>0&&+l.q>0);
 if(editDocId){const i=D.docs.findIndex(x=>x.id==editDocId);if(i<0){editDocId=null;return toast('Document introuvable.');}const old=D.docs[i],updated={...old,type:cur.type,client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p}))};updated.total=tot(updated.lines);D.docs[i]=updated;editDocId=null;note('Document '+updated.num+' modifié');save();cur=fresh();view=updated;toast('Modifications enregistrées.');R();return}
 const localBeforeNumber=JSON.parse(JSON.stringify(D));try{await afCloudLoad(U);const latestCloud=JSON.parse(JSON.stringify(D));D=afMergeData(localBeforeNumber,latestCloud,U);}catch(syncError){D=localBeforeNumber;console.warn('Actualisation avant numérotation:',syncError)}
 const p=TY[cur.type],n=new Date(),ds=String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0'),key=p+ds;
-const existingMax=D.docs.reduce((max,d)=>{const m=String(d.num||'').match(new RegExp('^'+p+'-'+ds+'(\\d+)
+const existingMax=D.docs.reduce((max,d)=>{const m=String(d.num||'').match(new RegExp('^'+p+'-'+ds+'(\\d+)'));return m?Math.max(max,Number(m[1])||0):max;},0); const q=Math.max(Number(D.seq[key])||0,existingMax)+1;D.seq[key]=q;
 const d={id:Date.now(),type:cur.type,num:p+'-'+ds+String(q).padStart(3,'0'),date:n.toLocaleDateString('fr-FR'),client:cur.client.trim(),tel:cur.tel.trim(),lines:ls.map(l=>({q:+l.q,n:l.n.trim(),p:+l.p})),st:D.biz.style,merchantSig:D.biz.sig||'',clientSig:''};
 d.total=tot(d.lines);D.docs.unshift(d);d.payments=[];
 note(d.type+' '+d.num+' validé');save();cur=fresh();view=d;R()}
