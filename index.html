@@ -1135,6 +1135,16 @@ main .doc-type-card .doc-type-select{
  main .card .dash{font-size:14px!important}
 }
 
+
+/* Navigation mobile fixée au bord inférieur de la zone de l'application */
+@media screen and (max-width:759px){
+ nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  top:auto!important;width:100%!important;max-width:none!important;margin:0!important;
+  border-radius:0!important;
+  padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
 /* FORCE CLEAR DISPLAY ON MOBILE */
 *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .ov{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(4,35,19,.42)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
