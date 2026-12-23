@@ -1204,7 +1204,7 @@ const ph='+223'+dg;
 const e=m=>{const el=$('#er');if(el)el.textContent=m};
 if(!/^[0-9]{8}$/.test(dg))return e('Saisissez un numéro malien valide de 8 chiffres.');
 if(!/^[0-9]{8}$/.test(pin))return e('Le code secret doit contenir exactement 8 chiffres.');
-const button=document.querySelector('.auth-submit');if(button){button.disabled=true;button.textContent='Veuillez patienter…'}
+const button=document.querySelector('.auth-submit');let loginError='';if(button){button.disabled=true;button.textContent='Veuillez patienter…'}
 try{
  const {data,error}=await afSupabase.functions.invoke('abdoulfacture-account',{body:{phone:ph,pin,mode:am==='up'?'signup':'login'}});
  if(error)throw error;
@@ -1214,8 +1214,8 @@ try{
  if(sessionError)throw sessionError;
  const us=ld('af_u',{});us[ph]={phone:ph,createdAt:us[ph]?.createdAt||new Date().toISOString()};sv('af_u',us);
  await login(ph);panel=null;return R();
-}catch(err){e(err?.message||'Connexion impossible. Vérifiez le numéro et le code.')}
-finally{if(button){button.disabled=false;R()}}
+}catch(err){loginError=err?.message||'Connexion impossible. Vérifiez le numéro et le code.'}
+finally{if(button){button.disabled=false;R();if(loginError){const el=$('#er');if(el)el.textContent=loginError;}}}
 }
 function auth(){
 return `<div class="au auth-shell">
