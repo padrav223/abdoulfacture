@@ -1,7 +1,7 @@
-const CACHE_NAME = "abdoulfacture-pwa-v50";
+const CACHE_NAME = "abdoulfacture-pwa-v51";
 const APP_SHELL = [
-  "./?af-v=47",
-  "./index.html?af-v=47",
+  "./?af-v=48",
+  "./index.html?af-v=48",
   "./AbdoulFacture-UX-UI.html",
   "./manifest.webmanifest",
   "./icons/abdoulfacture.svg"
@@ -51,7 +51,7 @@ self.addEventListener("fetch", event => {
           caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
         }
         return response;
-      }).catch(() => caches.match("./index.html").then(cached => cached || caches.match("./?af-v=47")))
+      }).catch(() => caches.match("./index.html").then(cached => cached || caches.match("./?af-v=48")))
     );
     return;
   }
