@@ -1176,37 +1176,35 @@ async function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spe
 async function go(){
 const v=i=>(($('#'+i)||{}).value||'').trim();
 const dg=v('ph').replace(/\D/g,'').replace(/^0+/,'');
-const cc=(v('ic').match(/\+\d+/)||[])[0]||'+223';
-const ph=cc+dg,us=ld('af_u',{});
+const pin=v('pin');
+const ph='+223'+dg;
 const e=m=>{const el=$('#er');if(el)el.textContent=m};
-if(dg.length<6)return e('Veuillez saisir un numéro de téléphone valide.');
-if(am=='up'){
- if(us[ph])return e('Ce numéro possède déjà un compte. Connectez-vous.');
- us[ph]={phone:ph,createdAt:new Date().toISOString()};
- sv('af_u',us);await login(ph);panel=null;return R();
-}
-if(!us[ph])return e('Aucun compte associé à ce numéro. Choisissez « Créer un compte ».');
-await login(ph);panel=null;return R();
+if(!/^[0-9]{8}$/.test(dg))return e('Saisissez un numéro malien valide de 8 chiffres.');
+if(!/^[0-9]{8}$/.test(pin))return e('Le code secret doit contenir exactement 8 chiffres.');
+const button=document.querySelector('.auth-submit');if(button){button.disabled=true;button.textContent='Veuillez patienter…'}
+try{
+ const {data,error}=await afSupabase.functions.invoke('abdoulfacture-account',{body:{phone:ph,pin,mode:am==='up'?'signup':'login'}});
+ if(error)throw error;
+ if(data?.error)throw new Error(data.error);
+ if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('Réponse de connexion invalide.');
+ const {error:sessionError}=await afSupabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+ if(sessionError)throw sessionError;
+ const us=ld('af_u',{});us[ph]={phone:ph,createdAt:us[ph]?.createdAt||new Date().toISOString()};sv('af_u',us);
+ await login(ph);panel=null;return R();
+}catch(err){e(err?.message||'Connexion impossible. Vérifiez le numéro et le code.')}
+finally{if(button){button.disabled=false;R()}}
 }
 function auth(){
-const o=['+223 Mali','+221 Sénégal','+225 Côte d’Ivoire','+226 Burkina Faso','+224 Guinée','+227 Niger','+228 Togo'].map(x=>`<option>${x}</option>`).join('');
 return `<div class="au auth-shell">
-<div class="auth-brand">
- <div class="auth-mark">♢</div>
- <div class="auth-wordmark">AbdoulFacture</div>
- <div class="auth-tagline">Gérez tout. Simplement.</div>
-</div>
+<div class="auth-brand"><div class="auth-mark">♢</div><div class="auth-wordmark">AbdoulFacture</div><div class="auth-tagline">Gérez tout. Simplement.</div></div>
 <div class="card auth-panel">
- <h2>${am=='up'?'Créer mon compte':'Connexion sécurisée'}</h2>
- <p class="auth-intro">${am=='up'?'Commencez avec votre numéro de téléphone.':'Retrouvez votre espace avec votre numéro de téléphone.'}</p>
- <label for="ic">Pays</label>
- <div class="row auth-input-row"><select id="ic" aria-label="Pays">${o}</select><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="70 00 00 00" aria-label="Numéro de téléphone"></div>
- <button class="btn auth-submit" onclick="go()">${am=='in'?'Se connecter':'Créer mon compte'} <span aria-hidden="true">→</span></button>
- <p class="auth-switch">${am=='in'?'Vous n’avez pas encore de compte ?':'Vous avez déjà un compte ?'} <a onclick="am='${am=='in'?'up':'in'}';R()">${am=='in'?'Créer un compte':'Se connecter'}</a></p>
- <p id="er" class="er" role="alert"></p>
- <p class="auth-footnote">Connexion par numéro uniquement. La vérification réelle du numéro sera activée avec le service d’authentification.</p>
-</div>
-</div>`;
+<h2>${am=='up'?'Créer mon compte':'Connexion'}</h2>
+<p class="auth-intro">${am=='up'?'Utilisez votre numéro malien et choisissez un code secret de 8 chiffres.':'Connectez-vous avec votre numéro malien et votre code secret.'}</p>
+<label for="ph">Numéro malien (+223)</label><div class="fi"><span>🇲🇱 +223</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="8" placeholder="70 00 00 00" aria-label="Numéro malien à 8 chiffres"></div>
+<label for="pin">Code secret (8 chiffres)</label><div class="fi"><span>🔒</span><input id="pin" type="password" inputmode="numeric" autocomplete="${am=='up'?'new-password':'current-password'}" maxlength="8" pattern="[0-9]{8}" placeholder="••••••••" aria-label="Code secret à 8 chiffres"></div>
+<button class="btn auth-submit" onclick="go()">${am=='in'?'Se connecter':'Créer mon compte'} <span aria-hidden="true">→</span></button>
+<p class="auth-switch">${am=='in'?'Pas encore de compte ?':'Vous avez déjà un compte ?'} <a onclick="am='${am=='in'?'up':'in'}';R()">${am=='in'?'Créer un compte':'Se connecter'}</a></p><p id="er" class="er" role="alert"></p>
+<p class="auth-footnote">Votre session reste active jusqu’à votre déconnexion explicite.</p></div></div>`;
 }
 const bn=()=>D.nt.filter(n=>!n.r).length,bell=()=>{panel='nt';D.nt.forEach(n=>n.r=1);save();R()},bellH=()=>`<button class=bell onclick="bell()">🔔${bn()?`<i>${bn()}</i>`:''}</button>`;
 const L=(i,k,v)=>{cur.lines[i][k]=v;$('#tt').textContent=fmt(tot(cur.lines))+' F CFA';document.querySelectorAll('.ln b').forEach((b,j)=>b.textContent=fmt(cur.lines[j].q*cur.lines[j].p))};
@@ -1357,7 +1355,7 @@ function removeProduct(id){if(!confirm('Supprimer ce produit du catalogue ? Son 
 function savePayment(){const amount=+$('#payAmount').value,method=$('#payMethod').value,noteText=$('#payNote').value.trim(),d=view;if(!d||!Number.isInteger(amount)||amount<=0)return toast('Saisissez un montant entier valide.');d.payments||=[];const paid=d.payments.reduce((a,p)=>a+(+p.amount||0),0),due=(+d.total||0)-paid;if(amount>due)return toast('Le montant dépasse le reste à payer.');const payment={id:Date.now(),amount,method,note:noteText,date:new Date().toLocaleString('fr-FR')};d.payments.push(payment);D.ops.unshift({id:payment.id,k:'in',l:'Paiement '+d.num+' · '+method,m:amount,d:payment.date,docId:d.id});note('Paiement reçu sur '+d.num+' : '+fmt(amount)+' F CFA');save();panel=null;R();toast('Règlement enregistré dans la caisse.')}
 function downloadBackup(){const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AbdoulFacture-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function importBackup(input){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x||typeof x!=='object'||!x.biz||!Array.isArray(x.docs)||!Array.isArray(x.prods)||!Array.isArray(x.ops))throw new Error('Fichier non reconnu.');if(!confirm('Restaurer cette sauvegarde remplacera les données actuellement ouvertes. Une sauvegarde de sécurité sera téléchargée avant le remplacement. Continuer ?'))return;downloadBackup();D=x;D.stockMoves||=[];D.cli||=[];D.nt||=[];D.seq||={};D.docs.forEach(d=>d.payments||=[]);save();panel=null;R();toast('Sauvegarde restaurée.')}catch(e){toast(e.message||'Impossible de restaurer ce fichier.')}finally{input.value=''}};reader.readAsText(file)}
-function out(){U=null;D=null;view=null;panel=null;editDocId=null;tab='saisie';sv('af_s',null);R()}
+async function out(){U=null;D=null;view=null;panel=null;editDocId=null;tab='saisie';sv('af_s',null);try{await afSupabase.auth.signOut()}catch(e){console.warn('Déconnexion auth:',e)}R()}
 const SUPPORT='';let ca=false,editPid=null;
 async function cp(){try{await navigator.clipboard.writeText(SUPPORT);toast('Numéro copié.')}catch(e){toast('Copie impossible ici.')}}
 const clist=()=>{const l=D.cli.filter(c=>!cq||(c.n+c.t).toLowerCase().includes(cq.toLowerCase()));return l.length?l.map(c=>`<div class=it style="margin-top:8px"><b>${esc(c.n)}</b><a style="margin:0" onclick="D.cli=D.cli.filter(x=>x.id!=${c.id});save();R()">Retirer</a><span>${esc(c.t)}</span></div>`).join(''):'<div class=emp style="margin-top:10px">Aucun client répertorié</div>'};
