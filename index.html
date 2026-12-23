@@ -1174,7 +1174,22 @@ if(n<1e6){const k=n/1e3|0,r=n%1e3,s=k>1?w(k,1)+' mille':'mille';return r?s+' '+w
 const m=n/1e6|0,r=n%1e6,s=w(m)+(m>1?' millions':' million');return r?s+' '+w(r,f):s}
 const words=n=>(w(Math.round(n))+' franc'+(n>1?'s':'')+' CFA').toUpperCase();
 function note(m){D.nt.unshift({m,d:new Date().toLocaleString('fr-FR')});D.nt=D.nt.slice(0,30)}
-async function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{}};D.docs||=[];D.prods||=[];D.cli||=[];D.ops||=[];D.nt||=[];D.seq||={};D.stockMoves||=[];D.docs.forEach(d=>{d.payments||=[]});afCloudPause=true;try{const found=await afCloudLoad(p);if(!found)await afCloudPush(p,D);await afCloudListen(p);toast('Synchronisation cloud activée sur cet appareil.')}catch(e){console.warn('Cloud auth/sync:',e);toast('Cloud non disponible. Vos données restent sur cet appareil.')}finally{afCloudPause=false}save();}
+function afMergeData(local,cloud,p){
+const base={biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{},stockMoves:[]};
+const a=local&&typeof local==='object'?local:base,b=cloud&&typeof cloud==='object'?cloud:base;
+const out={...b,biz:{...base.biz,...(b.biz||{}),...(a.biz||{})},seq:{...(b.seq||{}),...(a.seq||{})}};
+for(const k of ['docs','prods','cli','ops','nt','stockMoves']){
+const seen=new Set(),items=[];
+for(const item of [...(Array.isArray(b[k])?b[k]:[]),...(Array.isArray(a[k])?a[k]:[])]){
+const key=item?.id!=null?'id:'+item.id:item?.num?'num:'+item.num:JSON.stringify(item);
+if(!seen.has(key)){seen.add(key);items.push(item);}
+}
+out[k]=items;
+}
+out.docs.forEach(d=>d.payments||=[]);
+return out;
+}
+async function login(p){U=p;sv('af_s',p);D=ld('af_d_'+p,null)||{biz:{name:'',spec:'',tel:p,addr:'',nif:'',rccm:'',hdr:'',sig:'',style:'c'},docs:[],prods:[],cli:[],ops:[],nt:[],seq:{}};D.docs||=[];D.prods||=[];D.cli||=[];D.ops||=[];D.nt||=[];D.seq||={};D.stockMoves||=[];D.docs.forEach(d=>{d.payments||=[]});const localSnapshot=JSON.parse(JSON.stringify(D));afCloudPause=true;try{await afCloudLoad(p);const cloudSnapshot=JSON.parse(JSON.stringify(D));D=afMergeData(localSnapshot,cloudSnapshot,p);sv('af_d_'+p,D);await afCloudPush(p,D);await afCloudListen(p);toast('Données locales et cloud réunies. Synchronisation activée.')}catch(e){console.warn('Cloud auth/sync:',e);D=localSnapshot;toast('Cloud non disponible. Données locales conservées.')}finally{afCloudPause=false}save();}
 async function go(){
 const v=i=>(($('#'+i)||{}).value||'').trim();
 const dg=v('ph').replace(/\D/g,'').replace(/^0+/,'');
